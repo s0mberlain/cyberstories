@@ -1,31 +1,31 @@
 ---
-nummer: 1
-schwierigkeit: leicht
-abteilungen: buero
-bild: 001-the-password-in-the-break-room.svg
+number: 1
+difficulty: easy
+departments: office
+image: 001-the-password-in-the-break-room.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Das Passwort im Pausenraum
 
-## Thema
+## Topic
 Besuchermanagement, Passwörter
 
-## Rätsel
+## Riddle
 Ein Besucher wartet allein im Pausenraum eines Maschinenbauunternehmens auf seinen Termin. Auf dem Tisch liegt ein unscheinbarer Zettel. Wenige Tage später tauchen vertrauliche Projektdaten im Internet auf.
 
-## Tipp 1
+## Hint 1
 Der Zettel hat mit dem Besucher nichts zu tun, er gehört einem Mitarbeiter.
 
-## Tipp 2
+## Hint 2
 Was steht auf Zetteln, die man nicht vergessen will?
 
-## Lösung
+## Solution
 Ein Mitarbeiter hatte sich sein Passwort samt Benutzernamen auf einen Zettel geschrieben und diesen in der Pause liegen lassen. Der Besucher, der unbegleitet warten durfte, fotografierte den Zettel und meldete sich später über den Fernzugang (VPN) im Firmennetz an. So gelangten die Projektdaten nach außen.
 
-## Merksatz
+## Key takeaway
 Passwörter gehören in einen Passwort-Manager, nicht auf Papier. Besucher werden begleitet und nicht allein gelassen.
 
 # English

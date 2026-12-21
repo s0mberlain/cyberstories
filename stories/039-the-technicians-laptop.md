@@ -1,31 +1,31 @@
 ---
-nummer: 39
-schwierigkeit: mittel
-abteilungen: produktion
-bild: 039-the-technicians-laptop.svg
+number: 39
+difficulty: medium
+departments: production
+image: 039-the-technicians-laptop.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Der Laptop des Technikers
 
-## Thema
+## Topic
 Dienstleister, Produktion (OT)
 
-## Rätsel
+## Riddle
 Ein Servicetechniker des Maschinenherstellers repariert an einem Vormittag eine Anlage. Am Nachmittag fallen in der ganzen Halle nacheinander die Maschinen aus.
 
-## Tipp 1
+## Hint 1
 Die Ursache kam mit dem Techniker in die Halle.
 
-## Tipp 2
+## Hint 2
 Sein Laptop war vorher schon bei einem anderen Kunden.
 
-## Lösung
+## Solution
 Der Techniker steckte seinen eigenen Laptop direkt ins Produktionsnetz, um die Anlage zu warten. Der Laptop war bei einem vorherigen Kunden mit Schadsoftware infiziert worden. Weil das Produktionsnetz nicht unterteilt war, verbreitete sich die Schadsoftware von Maschine zu Maschine.
 
-## Merksatz
+## Key takeaway
 Fremde Geräte kommen nur geprüft und über einen eigenen Zugang ins Netz. Produktionsnetze werden in Bereiche aufgeteilt, damit ein Problem nicht die ganze Halle trifft.
 
 # English

@@ -1,31 +1,31 @@
 ---
-nummer: 47
-schwierigkeit: mittel
-abteilungen: produktion
-bild: 047-got-a-light.svg
+number: 47
+difficulty: medium
+departments: production
+image: 047-got-a-light.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Hast du mal Feuer?
 
-## Thema
+## Topic
 Werksausweise, Zutritt
 
-## Rätsel
+## Riddle
 Ein Fremder fragt in der Raucherecke vor dem Werkstor nach Feuer und plaudert ein paar Minuten über Fußball. Am Wochenende öffnet der Ausweis eines der Raucher die Tür zur Entwicklungsabteilung. Der Mitarbeiter war zu Hause, sein Ausweis auch.
 
-## Tipp 1
+## Hint 1
 Der Ausweis wurde nicht gestohlen.
 
-## Tipp 2
+## Hint 2
 Der Fremde trug eine Umhängetasche und stand sehr nah.
 
-## Lösung
+## Solution
 In der Tasche des Fremden steckte ein Lesegerät. Viele Werksausweise funken ihre Nummer, sobald ein Lesegerät nah genug ist, ohne dass man etwas merkt. Der Fremde kopierte die Nummer auf eine leere Karte und hatte so einen zweiten, funktionierenden Ausweis.
 
-## Merksatz
+## Key takeaway
 Den Werksausweis in einer Schutzhülle tragen und außerhalb des Werks einstecken. Bei Verdacht oder Verlust den Ausweis sofort sperren lassen.
 
 # English

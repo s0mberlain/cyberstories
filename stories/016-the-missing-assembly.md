@@ -1,31 +1,31 @@
 ---
-nummer: 16
-schwierigkeit: leicht
-abteilungen: buero
-bild: 016-the-missing-assembly.svg
+number: 16
+difficulty: easy
+departments: office
+image: 016-the-missing-assembly.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Die verschwundene Baugruppe
 
-## Thema
+## Topic
 Berechtigungen, Datensicherung
 
-## Rätsel
+## Riddle
 Ein Konstrukteur will eine wichtige CAD-Datei vom Netzlaufwerk öffnen, doch sie ist verschwunden. Gelöscht hat sie niemand mit böser Absicht.
 
-## Tipp 1
+## Hint 1
 Ein Kollege wollte nur aufräumen.
 
-## Tipp 2
+## Hint 2
 Es gibt keine Kopie der Datei.
 
-## Lösung
+## Solution
 Die Datei lag in einem Ordner, auf den alle Mitarbeiter Vollzugriff hatten. Ein Kollege machte „Frühjahrsputz“ und löschte alles, was *er* nicht brauchte. Weil das Laufwerk nicht gesichert wurde, war die Datei endgültig verloren.
 
-## Merksatz
+## Key takeaway
 Jeder bekommt nur die Rechte, die er braucht. Wichtige Daten werden regelmäßig gesichert und die Wiederherstellung wird getestet.
 
 # English

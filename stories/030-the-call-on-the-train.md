@@ -1,31 +1,31 @@
 ---
-nummer: 30
-schwierigkeit: mittel
-abteilungen: vertrieb
-bild: 030-the-call-on-the-train.svg
+number: 30
+difficulty: medium
+departments: sales
+image: 030-the-call-on-the-train.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Das Telefonat im ICE
 
-## Thema
+## Topic
 Vertraulichkeit unterwegs, Social Engineering
 
-## Rätsel
+## Riddle
 Ein Projektleiter fährt mit dem Zug nach Hause. Am nächsten Tag ruft ein „Kollege aus der IT“ bei seiner Assistentin an, und sie hilft ihm gern.
 
-## Tipp 1
+## Hint 1
 Der Anrufer wusste Dinge, die nur Insider wissen.
 
-## Tipp 2
+## Hint 2
 Das Wissen stammt aus dem Zug.
 
-## Lösung
+## Solution
 Der Projektleiter hatte im Zug laut telefoniert: Projektname, Kundenname, Namen seines Teams und dass er morgen im Urlaub ist. Ein Mitreisender schrieb mit. Mit diesem Wissen klang sein Anruf bei der Assistentin so glaubwürdig, dass sie ihm die Zugangsdaten zum Projektlaufwerk durchgab.
 
-## Merksatz
+## Key takeaway
 In der Öffentlichkeit hören immer andere mit. Vertrauliche Gespräche und Bildschirme gehören nicht in Zug, Café oder Wartebereich.
 
 # English

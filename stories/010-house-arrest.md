@@ -1,31 +1,31 @@
 ---
-nummer: 10
-schwierigkeit: mittel
-abteilungen: 
-bild: 010-house-arrest.svg
+number: 10
+difficulty: medium
+departments:
+image: 010-house-arrest.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Hausarrest
 
-## Thema
+## Topic
 Smart Home, Dienstleisterzugänge
 
-## Rätsel
+## Riddle
 Kurz nachdem sie eine Online-Bewertung geschrieben hat, kann eine Familie ihre Wohnung nicht mehr verlassen.
 
-## Tipp 1
+## Hint 1
 Die Bewertung war schlecht.
 
-## Tipp 2
+## Hint 2
 Die Türen werden über eine App gesteuert, und nicht nur die Familie hat Zugriff.
 
-## Lösung
+## Solution
 Die Familie hatte dem Installateur ihres Smart-Home-Systems eine schlechte Bewertung gegeben. Er hatte sich bei der Einrichtung heimlich einen eigenen Administratorzugang behalten. Aus Rache verriegelte er per Fernzugriff alle elektronischen Türschlösser. Erst ein Notfall-Reset durch den Hersteller befreite die Familie.
 
-## Merksatz
+## Key takeaway
 Nach der Einrichtung durch Dienstleister alle Passwörter ändern und prüfen, wer noch Zugriff hat.
 
 # English

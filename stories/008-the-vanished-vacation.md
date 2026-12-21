@@ -1,31 +1,31 @@
 ---
-nummer: 8
-schwierigkeit: mittel
-abteilungen: 
-bild: 008-the-vanished-vacation.svg
+number: 8
+difficulty: medium
+departments:
+image: 008-the-vanished-vacation.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Der verschwundene Urlaub
 
-## Thema
+## Topic
 Social Media, Datensparsamkeit (privat)
 
-## Rätsel
+## Riddle
 Ein Paar freut sich auf den lang ersehnten Urlaub. Am Flughafen erfahren die beiden, dass ihre Flüge storniert wurden, angeblich von ihnen selbst.
 
-## Tipp 1
+## Hint 1
 Die beiden waren sehr stolz auf ihre Reise und wollten das zeigen.
 
-## Tipp 2
+## Hint 2
 Auf einer Bordkarte steht mehr als Sitzplatz und Uhrzeit.
 
-## Lösung
+## Solution
 Voller Vorfreude hatten die beiden ein Foto ihrer Bordkarten in den sozialen Medien gepostet. Auf der Bordkarte standen Name und Buchungscode. Mehr braucht man bei vielen Fluggesellschaften nicht, um eine Buchung online zu verwalten. Ein Unbekannter loggte sich ein und stornierte die Flüge.
 
-## Merksatz
+## Key takeaway
 Bordkarten, Tickets und Ausweise nie öffentlich posten. Barcodes und Codes darauf sind Zugangsdaten.
 
 # English

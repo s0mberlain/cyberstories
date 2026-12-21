@@ -1,31 +1,31 @@
 ---
-nummer: 28
-schwierigkeit: leicht
-abteilungen: produktion
-bild: 028-lost-and-found.svg
+number: 28
+difficulty: easy
+departments: production
+image: 028-lost-and-found.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Fundsache
 
-## Thema
+## Topic
 USB-Köder, Neugier
 
-## Rätsel
+## Riddle
 Eine Mitarbeiterin findet auf dem Firmenparkplatz etwas und will es ehrlich zurückgeben. Wenig später schlagen die Sicherheitssysteme Alarm.
 
-## Tipp 1
+## Hint 1
 Die Mitarbeiterin wollte wissen, wem der Gegenstand gehört.
 
-## Tipp 2
+## Hint 2
 Er wurde absichtlich dort platziert.
 
-## Lösung
+## Solution
 Sie hatte einen USB-Stick mit der Aufschrift „Gehälter 2026“ gefunden und ihn an ihren Rechner gesteckt, um herauszufinden, wem er gehört. Angreifer hatten den Stick absichtlich dort verloren. Beim Öffnen der Datei startete eine Schadsoftware.
 
-## Merksatz
+## Key takeaway
 Gefundene USB-Sticks nie einstecken, sondern bei der IT abgeben. Neugier und Hilfsbereitschaft sind die Werkzeuge der Angreifer.
 
 # English

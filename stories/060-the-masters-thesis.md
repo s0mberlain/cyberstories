@@ -1,31 +1,31 @@
 ---
-nummer: 60
-schwierigkeit: mittel
-abteilungen: produktion, buero
-bild: 060-the-masters-thesis.svg
+number: 60
+difficulty: medium
+departments: production, office
+image: 060-the-masters-thesis.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Die Masterarbeit
 
-## Thema
+## Topic
 Informationsabfluss, Social Engineering
 
-## Rätsel
+## Riddle
 Ein Student bittet per E-Mail um Hilfe bei seiner Masterarbeit, nur ein kurzer Fragebogen. Ein hilfsbereiter Mitarbeiter füllt ihn aus. Zwei Monate später trifft ein Angriff genau die schwächste Stelle der Firma.
 
-## Tipp 1
+## Hint 1
 Die Fragen klangen harmlos und wissenschaftlich.
 
-## Tipp 2
+## Hint 2
 Die Antworten verrieten, welche Software in welcher Version läuft.
 
-## Lösung
+## Solution
 Der „Student“ war ein Angreifer. Im Fragebogen ging es angeblich um Digitalisierung im Mittelstand: Welches ERP-System nutzen Sie, welche Steuerungen laufen in der Fertigung, wie oft werden Updates eingespielt, wer ist für die IT zuständig? Mit den Antworten wussten die Angreifer genau, welche bekannte Lücke sie ausnutzen konnten und an wen sie ihre gefälschten E-Mails schicken mussten.
 
-## Merksatz
+## Key takeaway
 Auskünfte über interne Systeme, Abläufe und Zuständigkeiten nur nach Rücksprache geben. Umfragen und ungewöhnliche Anfragen an die zuständige Stelle weiterleiten.
 
 # English

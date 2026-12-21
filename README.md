@@ -60,7 +60,7 @@ Maßgeblich sind allein die Dateien in `stories/`. Alles in `dist/` wird daraus 
 ## Eine neue Geschichte hinzufügen
 
 1. `stories/_template.md` kopieren, zum Beispiel als `stories/061-the-fake-courier.md`
-2. Kopfbereich ausfüllen und die Texte unter `# Deutsch` und `# English` schreiben
+2. Kopfbereich ausfüllen und die Texte unter `# German` und `# English` schreiben
 3. Optional ein Motiv als SVG in `stories/images/` ablegen
 4. `python3 tools/build.py` ausführen
 
@@ -68,21 +68,21 @@ So sieht eine Geschichten-Datei aus (gekürzt):
 
 ```markdown
 ---
-nummer: 21
-schwierigkeit: leicht            # leicht, mittel oder schwer
-abteilungen: buero, einkauf      # Filter in der Webapp
-bild: 021-the-urgent-invoice.svg
+number: 21
+difficulty: easy                 # easy, medium oder hard
+departments: office, purchasing  # Filter in der Webapp
+image: 021-the-urgent-invoice.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Die dringende Rechnung
 
-## Rätsel
+## Riddle
 Montagmorgen: In der Buchhaltung öffnet jemand eine Rechnung. Am Mittwoch stehen im ganzen Werk die Bänder still.
 
-## Tipp 1
+## Hint 1
 …
 
 # English
@@ -105,9 +105,9 @@ Voraussetzungen:
 npm install                       # einmalig, installiert Playwright
 npx playwright install chromium   # einmalig, lädt den Browser für den PDF-Export
 
-python3 tools/build.py             # alles prüfen und bauen
-python3 tools/build.py --pruefen   # nur prüfen
-python3 tools/build.py --ohne-pdf  # Webapp und Startseite bauen, PDFs nicht anfassen
+python3 tools/build.py            # alles prüfen und bauen   (npm run build)
+python3 tools/build.py --check    # nur prüfen               (npm run check)
+python3 tools/build.py --no-pdf   # ohne PDFs bauen          (npm run build:no-pdf)
 ```
 
 Das Skript prüft vor dem Bauen jede Geschichte und meldet Fehler mit Dateinamen, etwa ein fehlendes Feld, eine ungültige Schwierigkeit oder eine doppelt vergebene Nummer.
@@ -130,5 +130,5 @@ Geschichten, Bilder und Texte: [CC BY-NC 4.0](https://creativecommons.org/licens
 - Print the cards: [`dist/Cyberstories_Cards_EN.pdf`](dist/Cyberstories_Cards_EN.pdf), double-sided, flip on the long edge, actual size.
 - Host it on your intranet: copy the contents of `dist/` to any web server. [`index.html`](dist/index.html) is a bilingual start page linking the web app and the print PDFs. Everything is static and needs no internet connection.
 - Rules: [docs/Rules_EN.md](docs/Rules_EN.md)
-- Add a story: copy `stories/_template.md`, fill in the `# English` section (and `# Deutsch` if you can), then run `python3 tools/build.py`. The headings in the English section are `Title`, `Topic`, `Riddle`, `Hint 1`, `Hint 2`, `Solution` and `Key takeaway`.
+- Add a story: copy `stories/_template.md`, fill in the front matter (`number`, `difficulty`: easy/medium/hard, optional `departments` and `image`) and the `# English` section (and `# German` if you can), then run `python3 tools/build.py` or `npm run build`. Both language sections use the same headings: `Title`, `Topic`, `Riddle`, `Hint 1`, `Hint 2`, `Solution` and `Key takeaway`.
 - License: stories, images and texts under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (credit "Cyberstories contributors", non-commercial), code and templates under MIT, fonts under SIL OFL 1.1. See [LICENSE.md](LICENSE.md).

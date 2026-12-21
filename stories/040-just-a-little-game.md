@@ -1,31 +1,31 @@
 ---
-nummer: 40
-schwierigkeit: leicht
-abteilungen: 
-bild: 040-just-a-little-game.svg
+number: 40
+difficulty: easy
+departments:
+image: 040-just-a-little-game.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Nur ein kleines Spiel
 
-## Thema
+## Topic
 Homeoffice, private Nutzung
 
-## Rätsel
+## Riddle
 Ein Vater arbeitet im Homeoffice. Am Wochenende hat er nur kurz etwas für seine Tochter erledigt. Am Montag sperrt die IT seinen Laptop.
 
-## Tipp 1
+## Hint 1
 Die Tochter durfte den Laptop benutzen.
 
-## Tipp 2
+## Hint 2
 Sie hat etwas Kostenloses installiert.
 
-## Lösung
+## Solution
 Die Tochter wollte auf dem leistungsstarken Firmenlaptop ein Spiel spielen und eine kostenlose Erweiterung dafür installieren. Der Vater hatte sie mit seinem Konto angemeldet. In der Erweiterung steckte ein Programm, das gespeicherte Passwörter aus dem Browser auslas, darunter die Zugänge zum Firmenportal.
 
-## Merksatz
+## Key takeaway
 Firmengeräte sind nur für die Arbeit da und nur für die Person, der sie gehören, auch im Homeoffice.
 
 # English

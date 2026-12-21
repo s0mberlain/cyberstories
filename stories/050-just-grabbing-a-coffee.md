@@ -1,31 +1,31 @@
 ---
-nummer: 50
-schwierigkeit: leicht
-abteilungen: buero
-bild: 050-just-grabbing-a-coffee.svg
+number: 50
+difficulty: easy
+departments: office
+image: 050-just-grabbing-a-coffee.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Nur kurz Kaffee holen
 
-## Thema
+## Topic
 Bildschirmsperre
 
-## Rätsel
+## Riddle
 Eine Konstrukteurin holt sich kurz einen Kaffee. Als sie zurückkommt, sieht alles aus wie vorher. Drei Wochen später kennt ein Wettbewerber ihre neuesten Entwürfe.
 
-## Tipp 1
+## Hint 1
 Während der Kaffeepause saß jemand an ihrem Platz.
 
-## Tipp 2
+## Hint 2
 Ein Passwort brauchte er nicht.
 
-## Lösung
+## Solution
 Ihr Rechner war nicht gesperrt. Ein externer Dienstleister, der im Großraumbüro unterwegs war, setzte sich an ihren Platz und schickte sich in zwei Minuten die aktuellen Konstruktionsdateien an eine private E-Mail-Adresse. Danach löschte er die Nachricht aus den gesendeten Objekten.
 
-## Merksatz
+## Key takeaway
 Beim Verlassen des Platzes den Bildschirm sperren, mit Windows-Taste + L. Auch für zwei Minuten.
 
 # English

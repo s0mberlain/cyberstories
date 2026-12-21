@@ -1,31 +1,31 @@
 ---
-nummer: 58
-schwierigkeit: leicht
-abteilungen: fuehrung
-bild: 058-the-silent-listener.svg
+number: 58
+difficulty: easy
+departments: management
+image: 058-the-silent-listener.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Der stille Zuhörer
 
-## Thema
+## Topic
 Smarte Lautsprecher, vertrauliche Besprechungen
 
-## Rätsel
+## Riddle
 Die Geschäftsführung bespricht eine geplante Firmenübernahme. Kein Externer ist im Raum, alle Handys bleiben draußen. Trotzdem landen Teile des Gesprächs auf Servern im Ausland.
 
-## Tipp 1
+## Hint 1
 Im Besprechungsraum stand seit Kurzem ein neues Gerät.
 
-## Tipp 2
+## Hint 2
 Das Gerät wartet ständig auf ein bestimmtes Wort.
 
-## Lösung
+## Solution
 Ein Kollege hatte einen privaten smarten Lautsprecher in den Raum gestellt, um Musik abzuspielen. Solche Geräte hören ständig auf ihr Aktivierungswort und verstehen manchmal ähnlich klingende Wörter falsch. Dann schicken sie Aufnahmen an die Server des Herstellers, wo sie gespeichert und teils sogar von Menschen ausgewertet werden.
 
-## Merksatz
+## Key takeaway
 Private smarte Geräte haben in Büros und Besprechungsräumen nichts zu suchen. Vor vertraulichen Gesprächen kurz prüfen, was im Raum mithören kann.
 
 # English

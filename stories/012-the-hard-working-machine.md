@@ -1,31 +1,31 @@
 ---
-nummer: 12
-schwierigkeit: mittel
-abteilungen: produktion
-bild: 012-the-hard-working-machine.svg
+number: 12
+difficulty: medium
+departments: production
+image: 012-the-hard-working-machine.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Die fleißige Maschine
 
-## Thema
+## Topic
 Fernwartung, Produktion (OT)
 
-## Rätsel
+## Riddle
 Ein Produktionsleiter wundert sich: Eine Fräsmaschine läuft nachts, obwohl niemand im Werk ist.
 
-## Tipp 1
+## Hint 1
 Die Maschine wird von außerhalb des Werks gesteuert.
 
-## Tipp 2
+## Hint 2
 Der Hersteller braucht manchmal Zugriff, und dieser Zugang war schlecht geschützt.
 
-## Lösung
+## Solution
 Die Maschine war über ein Fernwartungsmodul des Herstellers dauerhaft mit dem Internet verbunden, ungeschützt und mit Standardzugang. Angreifer fanden den Zugang, starteten Programme auf der Maschine und kopierten dabei die gespeicherten Fertigungsprogramme und Produktionsdaten.
 
-## Merksatz
+## Key takeaway
 Fernwartung nur über gesicherte Zugänge und nur dann einschalten, wenn sie gebraucht wird.
 
 # English

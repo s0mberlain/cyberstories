@@ -1,31 +1,31 @@
 ---
-nummer: 5
-schwierigkeit: mittel
-abteilungen: 
-bild: 005-the-voice-from-nowhere.svg
+number: 5
+difficulty: medium
+departments:
+image: 005-the-voice-from-nowhere.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Die Stimme aus dem Off
 
-## Thema
+## Topic
 Standardpasswörter, Wahre Begebenheit (Luftfahrt)
 
-## Rätsel
+## Riddle
 Mitten im Flug erhält ein Pilot Nachrichten im Cockpit, die niemand bei seiner Fluggesellschaft geschickt hat. Der Absender brauchte dafür nur ein einziges Wort, zweimal.
 
-## Tipp 1
+## Hint 1
 Nachrichten ans Cockpit laufen über ein Webportal am Boden.
 
-## Tipp 2
+## Hint 2
 Das eine Wort ist zugleich Benutzername und Passwort.
 
-## Lösung
+## Solution
 Fluggesellschaften nutzen ein zentrales Portal eines Dienstleisters, über das Textnachrichten zwischen Boden und Cockpit laufen, etwa Flugpläne oder technische Daten. Für dieses Portal existierte ein Testzugang mit dem Benutzernamen „test“ und dem Passwort „test“. Wer das ausprobierte, konnte Nachrichten direkt an Piloten senden.
 
-## Merksatz
+## Key takeaway
 Test- und Standardzugänge werden vor dem Livebetrieb gelöscht. „test“, „admin“ oder „1234“ probieren Angreifer immer zuerst.
 
 # English

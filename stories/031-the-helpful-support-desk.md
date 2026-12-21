@@ -1,31 +1,31 @@
 ---
-nummer: 31
-schwierigkeit: leicht
-abteilungen: buero
-bild: 031-the-helpful-support-desk.svg
+number: 31
+difficulty: easy
+departments: office
+image: 031-the-helpful-support-desk.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Der hilfsbereite Support
 
-## Thema
+## Topic
 Telefonbetrug, Fernwartung
 
-## Rätsel
+## Riddle
 Die IT ruft bei einem Mitarbeiter an, um ein Problem zu beheben, von dem er gar nichts wusste. Er ist dankbar für die schnelle Hilfe. Die Probleme fangen nach dem Anruf jedoch erst an.
 
-## Tipp 1
+## Hint 1
 Der Anrufer war nicht von der IT.
 
-## Tipp 2
+## Hint 2
 Der Mitarbeiter sollte ein Programm installieren.
 
-## Lösung
+## Solution
 Der Anrufer gab sich als IT-Support aus und behauptete, der Rechner des Mitarbeiters sende Viren ins Netz. Er bat ihn, ein Fernwartungsprogramm zu installieren und ihm den angezeigten Code zu nennen. Damit hatte der Angreifer die volle Kontrolle über den Rechner.
 
-## Merksatz
+## Key takeaway
 Die IT ruft nicht unaufgefordert an und lässt sich Fernzugriff geben. Im Zweifel auflegen und selbst bei der bekannten IT-Nummer zurückrufen.
 
 # English

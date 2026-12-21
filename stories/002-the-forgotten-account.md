@@ -1,31 +1,31 @@
 ---
-nummer: 2
-schwierigkeit: leicht
-abteilungen: fuehrung
-bild: 002-the-forgotten-account.svg
+number: 2
+difficulty: easy
+departments: management
+image: 002-the-forgotten-account.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Der vergessene Zugang
 
-## Thema
+## Topic
 Offboarding, Berechtigungen
 
-## Rätsel
+## Riddle
 Monate nach seinem Ausscheiden schickt ein ehemaliger Mitarbeiter einem früheren Kollegen einen Screenshot aus dem internen ERP-System, mit aktuellem Datum. Alle sind schockiert.
 
-## Tipp 1
+## Hint 1
 Der ehemalige Mitarbeiter hat nichts gehackt.
 
-## Tipp 2
+## Hint 2
 Was hätte am letzten Arbeitstag passieren müssen?
 
-## Lösung
+## Solution
 Sein Benutzerkonto war beim Austritt schlicht nicht deaktiviert worden. Er konnte sich weiterhin von zu Hause einloggen und interne Daten abrufen. Erst durch seinen Screenshot fiel der Fehler auf.
 
-## Merksatz
+## Key takeaway
 Beim Austritt werden alle Zugänge am letzten Arbeitstag gesperrt. Dafür braucht es eine feste Checkliste zwischen Personalabteilung und IT.
 
 # English

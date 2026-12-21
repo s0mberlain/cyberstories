@@ -1,31 +1,31 @@
 ---
-nummer: 59
-schwierigkeit: schwer
-abteilungen: vertrieb
-bild: 059-room-service.svg
+number: 59
+difficulty: hard
+departments: sales
+image: 059-room-service.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Zimmerservice
 
-## Thema
+## Topic
 Geschäftsreisen, manipulierte Geräte
 
-## Rätsel
+## Riddle
 Ein Vertriebsleiter ist auf einer Messe im Ausland. Seinen Laptop lässt er tagsüber im Hotelzimmer, verschlüsselt und ausgeschaltet. Der Laptop ist nie verschwunden. Trotzdem lesen Fremde nach seiner Rückkehr alles mit, was er tippt.
 
-## Tipp 1
+## Hint 1
 Der Laptop war mehrere Stunden allein.
 
-## Tipp 2
+## Hint 2
 Die Verschlüsselung schützt die Daten, aber nicht vor jeder Veränderung am Gerät.
 
-## Lösung
+## Solution
 Während er auf der Messe war, verschaffte sich jemand mit einer Zimmerkarte Zutritt. Er öffnete das Gerät und baute ein winziges Bauteil ein, das alle Tastatureingaben aufzeichnete und per Funk weitergab, auch das Passwort für die Verschlüsselung. Zurück in der Firma arbeitete der Vertriebsleiter wie gewohnt weiter.
 
-## Merksatz
+## Key takeaway
 Den Laptop auf Reisen nicht unbeaufsichtigt im Hotelzimmer lassen, auch nicht im Zimmersafe. Für Reisen in Risikoländer gibt es Reisegeräte von der IT. Auffälligkeiten am Gerät nach der Rückkehr melden.
 
 # English

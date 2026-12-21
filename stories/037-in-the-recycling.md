@@ -1,31 +1,31 @@
 ---
-nummer: 37
-schwierigkeit: leicht
-abteilungen: 
-bild: 037-in-the-recycling.svg
+number: 37
+difficulty: easy
+departments:
+image: 037-in-the-recycling.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Im Altpapier
 
-## Thema
+## Topic
 Papiermüll, Datenschutz
 
-## Rätsel
+## Riddle
 Ein Mitbewerber bringt eine Maschine auf den Markt, die der eigenen verblüffend ähnlich sieht, obwohl die Pläne nie das Haus verlassen haben. Oder doch?
 
-## Tipp 1
+## Hint 1
 Die Pläne haben das Haus auf Papier verlassen.
 
-## Tipp 2
+## Hint 2
 Niemand hat sie gestohlen, sie wurden weggeworfen.
 
-## Lösung
+## Solution
 Alte Ausdrucke von Konstruktionszeichnungen waren im normalen Altpapiercontainer auf dem Hof gelandet, frei zugänglich für jeden. Jemand hatte den Container über Wochen regelmäßig durchsucht.
 
-## Merksatz
+## Key takeaway
 Vertrauliche Papiere gehören in die Datentonne oder den Aktenvernichter, nie ins normale Altpapier.
 
 # English

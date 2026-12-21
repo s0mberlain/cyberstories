@@ -1,31 +1,31 @@
 ---
-nummer: 21
-schwierigkeit: leicht
-abteilungen: buero, einkauf
-bild: 021-the-urgent-invoice.svg
+number: 21
+difficulty: easy
+departments: office, purchasing
+image: 021-the-urgent-invoice.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Die dringende Rechnung
 
-## Thema
+## Topic
 Phishing, Ransomware
 
-## Rätsel
+## Riddle
 Montagmorgen: In der Buchhaltung öffnet jemand eine Rechnung. Am Mittwoch stehen im ganzen Werk die Bänder still.
 
-## Tipp 1
+## Hint 1
 Die Rechnung war eine E-Mail mit Anhang.
 
-## Tipp 2
+## Hint 2
 Der Anhang wollte, dass man etwas „aktiviert“.
 
-## Lösung
+## Solution
 Die „Rechnung“ kam per E-Mail von einem angeblichen Lieferanten mit dem Betreff „Letzte Mahnung“. Der Anhang war ein Office-Dokument, das zum Anzeigen aufforderte, „Inhalte zu aktivieren“. Damit startete eine Schadsoftware, die sich zwei Tage lang unbemerkt im Netz ausbreitete und dann alle Server samt Produktionsplanung verschlüsselte.
 
-## Merksatz
+## Key takeaway
 Bei unerwarteten Anhängen und Zeitdruck misstrauisch werden. Niemals „Inhalte aktivieren“, wenn man nicht sicher ist, woher die Datei kommt.
 
 # English

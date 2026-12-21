@@ -1,31 +1,31 @@
 ---
-nummer: 22
-schwierigkeit: mittel
-abteilungen: einkauf
-bild: 022-new-bank-details.svg
+number: 22
+difficulty: medium
+departments: purchasing
+image: 022-new-bank-details.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Neue Kontoverbindung
 
-## Thema
+## Topic
 Rechnungsbetrug, E-Mail-Fälschung
 
-## Rätsel
+## Riddle
 Ein Maschinenbauer bezahlt pünktlich und vollständig alle Rechnungen seines wichtigsten Lieferanten. Trotzdem droht der Lieferant nach drei Monaten mit Lieferstopp.
 
-## Tipp 1
+## Hint 1
 Das Geld kam nie beim Lieferanten an.
 
-## Tipp 2
+## Hint 2
 Eine E-Mail hat dafür gesorgt, dass auf ein anderes Konto überwiesen wird.
 
-## Lösung
+## Solution
 Der Einkauf hatte eine E-Mail erhalten: „Unsere Bankverbindung hat sich geändert, bitte nur noch auf dieses Konto überweisen.“ Die Absenderadresse sah fast genauso aus wie die echte, nur ein Buchstabe war vertauscht. Alle Zahlungen gingen seitdem an Betrüger.
 
-## Merksatz
+## Key takeaway
 Geänderte Bankdaten immer telefonisch beim Lieferanten bestätigen lassen, über die bekannte Nummer, nicht über die aus der E-Mail.
 
 # English

@@ -1,31 +1,31 @@
 ---
-nummer: 46
-schwierigkeit: schwer
-abteilungen: einkauf, produktion
-bild: 046-the-subtle-difference.svg
+number: 46
+difficulty: hard
+departments: purchasing, production
+image: 046-the-subtle-difference.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Der feine Unterschied
 
-## Thema
+## Topic
 CAD-Daten, Manipulation, E-Mail-Konto
 
-## Rätsel
+## Riddle
 Ein Zulieferer liefert 2.000 Bauteile, pünktlich und exakt nach Zeichnung. Trotzdem passt kein einziges. Der Zulieferer hat keinen Fehler gemacht.
 
-## Tipp 1
+## Hint 1
 Die Zeichnung, die beim Zulieferer ankam, war nicht die, die abgeschickt wurde.
 
-## Tipp 2
+## Hint 2
 Jemand las schon länger unbemerkt im Postfach des Einkäufers mit.
 
-## Lösung
+## Solution
 Angreifer hatten das E-Mail-Konto eines Einkäufers übernommen und lasen wochenlang unbemerkt mit. Als die Bestellung rausging, löschten sie die Originalnachricht und schickten eine Fassung, in deren PDF-Zeichnung ein einziges Toleranzmaß geändert war. Die Teile waren Ausschuss, die Montage stand wochenlang still.
 
-## Merksatz
+## Key takeaway
 Technische Daten laufen über die freigegebenen Austauschplattformen, nicht als lose E-Mail-Anhänge. Ungewöhnliche Anmeldehinweise oder seltsame Regeln im Postfach sofort der IT melden.
 
 # English

@@ -1,31 +1,31 @@
 ---
-nummer: 33
-schwierigkeit: mittel
-abteilungen: 
-bild: 033-the-eager-assistant.svg
+number: 33
+difficulty: medium
+departments:
+image: 033-the-eager-assistant.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Der fleißige Assistent
 
-## Thema
+## Topic
 KI-Tools, Datenschutz, Wahre Begebenheit
 
-## Rätsel
+## Riddle
 Ein Entwickler ist stolz: Er hat ein schwieriges Problem in Rekordzeit gelöst. Wenige Wochen später verbietet die Firmenleitung ein beliebtes Werkzeug für alle.
 
-## Tipp 1
+## Hint 1
 Das Werkzeug hat ihm beim Lösen des Problems geholfen.
 
-## Tipp 2
+## Hint 2
 Dafür musste er ihm Firmendaten anvertrauen.
 
-## Lösung
+## Solution
 Der Entwickler hatte vertraulichen Quellcode und interne Besprechungsnotizen in einen öffentlichen KI-Chatbot kopiert, um sich helfen zu lassen. Damit lagen die Daten auf fremden Servern und konnten je nach Dienst sogar zum Training genutzt werden. 2023 passierte genau das bei einem großen Elektronikkonzern.
 
-## Merksatz
+## Key takeaway
 Vertrauliche Daten nur in KI-Werkzeuge eingeben, die die Firma freigegeben hat.
 
 # English

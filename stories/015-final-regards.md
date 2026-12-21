@@ -1,31 +1,31 @@
 ---
-nummer: 15
-schwierigkeit: mittel
-abteilungen: fuehrung
-bild: 015-final-regards.svg
+number: 15
+difficulty: medium
+departments: management
+image: 015-final-regards.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Letzte Grüße
 
-## Thema
+## Topic
 Offboarding, Hintertür, Ransomware
 
-## Rätsel
+## Riddle
 Ein ganzes Unternehmen steht still. Auf allen Bildschirmen erscheint nur ein Satz: „Ihr habt mich vergessen.“
 
-## Tipp 1
+## Hint 1
 Der Satz stammt von einem ehemaligen Mitarbeiter.
 
-## Tipp 2
+## Hint 2
 Sein offizielles Konto war gesperrt, aber er hatte noch einen zweiten Weg hinein.
 
-## Lösung
+## Solution
 Ein Administrator hatte sich während seiner Zeit in der Firma heimlich einen eigenen Fernzugang zu den Servern eingerichtet. Bei seinem Ausscheiden wurden zwar seine offiziellen Konten gesperrt, von der Hintertür wusste aber niemand. Monate später nutzte er sie, startete eine Verschlüsselungssoftware auf allen Systemen und hinterließ die Nachricht.
 
-## Merksatz
+## Key takeaway
 Beim Austritt von Administratoren reicht es nicht, deren Konto zu sperren. Auch gemeinsame Passwörter ändern und Fernzugänge überprüfen.
 
 # English

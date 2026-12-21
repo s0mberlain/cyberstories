@@ -1,31 +1,31 @@
 ---
-nummer: 14
-schwierigkeit: mittel
-abteilungen: 
-bild: 014-the-printer-that-knew-too-much.svg
+number: 14
+difficulty: medium
+departments:
+image: 014-the-printer-that-knew-too-much.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Der Drucker, der zu viel wusste
 
-## Thema
+## Topic
 Netzwerkgeräte, Updates
 
-## Rätsel
+## Riddle
 Eine Bauzeichnung wird nur ein einziges Mal ausgedruckt. Wenige Tage später taucht sie im Internet auf, obwohl niemand sie weitergegeben hat.
 
-## Tipp 1
+## Hint 1
 Kein Mensch hat die Zeichnung weitergegeben, aber ein Gerät.
 
-## Tipp 2
+## Hint 2
 Das Gerät ist mit dem Internet verbunden und wurde lange nicht aktualisiert.
 
-## Lösung
+## Solution
 Der Netzwerkdrucker war nie aktualisiert worden und aus dem Internet erreichbar. Angreifer hatten ihn übernommen und ließen sich von jedem Druckauftrag eine Kopie schicken. So gelangten die vertraulichen Pläne nach außen.
 
-## Merksatz
+## Key takeaway
 Drucker sind Computer. Auch sie brauchen Updates, sichere Passwörter und gehören nicht ins offene Internet.
 
 # English

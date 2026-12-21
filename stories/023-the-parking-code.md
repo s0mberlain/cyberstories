@@ -1,31 +1,31 @@
 ---
-nummer: 23
-schwierigkeit: mittel
-abteilungen: vertrieb
-bild: 023-the-parking-code.svg
+number: 23
+difficulty: medium
+departments: sales
+image: 023-the-parking-code.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Der Parkplatz-Code
 
-## Thema
+## Topic
 QR-Code-Phishing
 
-## Rätsel
+## Riddle
 Ein Mitarbeiter bezahlt am Bahnhof sein Parkticket mit dem Handy. Eine Woche später ist sein Firmen-E-Mail-Konto gekapert.
 
-## Tipp 1
+## Hint 1
 Der Fehler passierte beim Bezahlen am Automaten.
 
-## Tipp 2
+## Hint 2
 Der Mitarbeiter nutzte dort ein Passwort, das er auch in der Firma verwendet.
 
-## Lösung
+## Solution
 Auf dem Parkautomaten klebte ein gefälschter QR-Code. Er führte auf eine Bezahlseite, die zur Anmeldung ein Konto verlangte. Der Mitarbeiter nutzte dafür seine Firmen-E-Mail und dasselbe Passwort wie in der Firma. Die Betrüger probierten die Daten einfach am Firmenportal aus.
 
-## Merksatz
+## Key takeaway
 QR-Codes können gefälscht sein, besonders an öffentlichen Orten. Und: Für jeden Dienst ein eigenes Passwort.
 
 # English

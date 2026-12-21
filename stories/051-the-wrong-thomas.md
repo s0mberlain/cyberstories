@@ -1,31 +1,31 @@
 ---
-nummer: 51
-schwierigkeit: leicht
-abteilungen: vertrieb
-bild: 051-the-wrong-thomas.svg
+number: 51
+difficulty: easy
+departments: sales
+image: 051-the-wrong-thomas.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Der falsche Thomas
 
-## Thema
+## Topic
 E-Mail-Fehlversand
 
-## Rätsel
+## Riddle
 Ein Vertriebler schickt die Preiskalkulation für ein großes Angebot an seinen Kollegen Thomas. Am nächsten Tag unterbietet ein Wettbewerber das Angebot um genau zwei Prozent.
 
-## Tipp 1
+## Hint 1
 Kollege Thomas hat die E-Mail nie bekommen.
 
-## Tipp 2
+## Hint 2
 Das E-Mail-Programm wollte nur helfen.
 
-## Lösung
+## Solution
 Beim Tippen von „Thomas“ schlug das E-Mail-Programm automatisch einen Empfänger vor. Der Vertriebler drückte Enter, ohne hinzusehen. Ausgewählt war nicht der Kollege, sondern ein Thomas beim Wettbewerber, den er von einer Messe kannte. Der wusste mit den Zahlen etwas anzufangen.
 
-## Merksatz
+## Key takeaway
 Vor dem Senden den Empfänger prüfen, besonders bei vertraulichen Anhängen. Vertrauliche Dateien besser als Link mit beschränktem Zugriff teilen. Einen Fehlversand sofort melden.
 
 # English

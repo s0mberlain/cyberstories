@@ -1,31 +1,31 @@
 ---
-nummer: 9
-schwierigkeit: leicht
-abteilungen: 
-bild: 009-slow-food.svg
+number: 9
+difficulty: easy
+departments:
+image: 009-slow-food.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Slow Food
 
-## Thema
+## Topic
 Smart Home, Updates, Botnetz
 
-## Rätsel
+## Riddle
 Ein Mann wundert sich, warum sein Internet seit Wochen so langsam ist. Als der Techniker kommt, findet er die Ursache in der Küche.
 
-## Tipp 1
+## Hint 1
 Der Kühlschrank ist mit dem Internet verbunden.
 
-## Tipp 2
+## Hint 2
 Er arbeitet heimlich für Fremde.
 
-## Lösung
+## Solution
 Der smarte Kühlschrank hatte eine veraltete Firmware mit bekannter Sicherheitslücke. Hacker hatten ihn gekapert und zu einem Teil eines Botnetzes gemacht, also eines Verbunds vieler gehackter Geräte. Gemeinsam schickten sie riesige Datenmengen an fremde Webseiten, um diese lahmzulegen (DDoS-Angriff). Dieser Datenverkehr verstopfte das Heimnetz.
 
-## Merksatz
+## Key takeaway
 Auch Kühlschrank, Fernseher und Kamera brauchen Updates. Was keine Updates mehr bekommt, gehört nicht ins Internet.
 
 # English

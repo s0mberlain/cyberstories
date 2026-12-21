@@ -1,31 +1,31 @@
 ---
-nummer: 49
-schwierigkeit: mittel
-abteilungen: einkauf, buero
-bild: 049-the-out-of-office-reply.svg
+number: 49
+difficulty: medium
+departments: purchasing, office
+image: 049-the-out-of-office-reply.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Die Abwesenheitsnotiz
 
-## Thema
+## Topic
 Abwesenheitsnotizen, Zahlungsbetrug
 
-## Rätsel
+## Riddle
 Die Leiterin der Buchhaltung ist zwei Wochen im Urlaub und hat nichts falsch gemacht. Trotzdem hilft ihre automatische Antwort Betrügern dabei, 80.000 Euro zu erbeuten.
 
-## Tipp 1
+## Hint 1
 Die automatische Antwort ging an jeden, der ihr schrieb.
 
-## Tipp 2
+## Hint 2
 Sie nannte den Zeitraum, einen Namen und eine Telefonnummer.
 
-## Lösung
+## Solution
 Die Abwesenheitsnotiz lautete: „Ich bin bis zum 18. im Urlaub. In dringenden Fällen wenden Sie sich an Herrn Berger, Telefon …“ Betrüger schickten ihr eine harmlose E-Mail, nur um diese Antwort zu bekommen. Dann riefen sie Herrn Berger an, gaben sich als Lieferant aus und baten wegen einer angeblich geänderten Bankverbindung um eine dringende Zahlung. Ohne seine Chefin für Rückfragen zahlte er.
 
-## Merksatz
+## Key takeaway
 Externe Abwesenheitsnotizen kurz halten: keine Details, nur eine allgemeine Kontaktadresse. Geänderte Bankdaten immer über eine bekannte Telefonnummer bestätigen.
 
 # English

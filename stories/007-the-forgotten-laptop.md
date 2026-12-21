@@ -1,31 +1,31 @@
 ---
-nummer: 7
-schwierigkeit: leicht
-abteilungen: vertrieb
-bild: 007-the-forgotten-laptop.svg
+number: 7
+difficulty: easy
+departments: sales
+image: 007-the-forgotten-laptop.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Der vergessene Laptop
 
-## Thema
+## Topic
 Mobile Geräte, Verschlüsselung
 
-## Rätsel
+## Riddle
 Ein Außendienstmitarbeiter kommt von einer Dienstreise zurück. Das Produkt, das er als Neuheit vorstellen wollte, kennt nun auch die Konkurrenz.
 
-## Tipp 1
+## Hint 1
 Der Mitarbeiter hat nichts verraten, er hat etwas verloren.
 
-## Tipp 2
+## Hint 2
 Ein Passwort beim Hochfahren schützt nicht alles.
 
-## Lösung
+## Solution
 Er hatte seinen Laptop im Zug vergessen. Der Laptop war zwar mit einem Anmeldepasswort geschützt, die Festplatte aber nicht verschlüsselt. Der Finder baute sie aus und konnte alle Daten einfach auslesen. Die Konstruktionsdetails landeten bei einem Wettbewerber.
 
-## Merksatz
+## Key takeaway
 Ein Anmeldepasswort schützt nicht die Daten auf der Festplatte, erst eine Verschlüsselung tut das. Verlust sofort der IT melden.
 
 # English

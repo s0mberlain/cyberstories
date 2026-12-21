@@ -1,31 +1,31 @@
 ---
-nummer: 53
-schwierigkeit: mittel
-abteilungen: buero
-bild: 053-the-useful-extension.svg
+number: 53
+difficulty: medium
+departments: office
+image: 053-the-useful-extension.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Die nützliche Erweiterung
 
-## Thema
+## Topic
 Browser-Erweiterungen
 
-## Rätsel
+## Riddle
 Ein Mitarbeiter nutzt seit zwei Jahren eine beliebte, kostenlose Browser-Erweiterung, die ihm die Arbeit erleichtert. Er installiert nichts Neues und klickt auf nichts. Trotzdem werden plötzlich seine Zugänge zu Firmenportalen missbraucht.
 
-## Tipp 1
+## Hint 1
 Nicht der Mitarbeiter hat sich verändert, sondern die Erweiterung.
 
-## Tipp 2
+## Hint 2
 Erweiterungen aktualisieren sich von selbst und können den Besitzer wechseln.
 
-## Lösung
+## Solution
 Der Entwickler hatte die erfolgreiche Erweiterung an Unbekannte verkauft. Die neuen Besitzer verteilten ein Update, das automatisch auf allen Rechnern landete. Seitdem las die Erweiterung mit, was im Browser passierte, auch Anmeldungen bei Firmenportalen, und schickte die Daten an die Angreifer.
 
-## Merksatz
+## Key takeaway
 Browser-Erweiterungen dürfen oft alles sehen, was im Browser passiert. Nur von der IT freigegebene Erweiterungen nutzen und nicht benötigte entfernen.
 
 # English

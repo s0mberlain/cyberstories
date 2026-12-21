@@ -1,31 +1,31 @@
 ---
-nummer: 25
-schwierigkeit: leicht
-abteilungen: buero
-bild: 025-tomorrow-is-another-day.svg
+number: 25
+difficulty: easy
+departments: office
+image: 025-tomorrow-is-another-day.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Morgen ist auch noch ein Tag
 
-## Thema
+## Topic
 Updates
 
-## Rätsel
+## Riddle
 Ein Mitarbeiter klickt seit Wochen jeden Morgen auf denselben Knopf. Eines Tages ist sein Rechner der Ausgangspunkt eines Angriffs auf die gesamte Firma.
 
-## Tipp 1
+## Hint 1
 Der Knopf erscheint, wenn der Rechner etwas installieren möchte.
 
-## Tipp 2
+## Hint 2
 Er bringt Neuerungen, die Sicherheitslücken schließen.
 
-## Lösung
+## Solution
 Der Knopf war „Update später erinnern“. Weil der Neustart immer gerade störte, schob der Mitarbeiter ein wichtiges Sicherheitsupdate immer wieder auf. Angreifer nutzten genau die Lücke, die das Update geschlossen hätte, um über eine präparierte Webseite auf den Rechner und von dort ins Firmennetz zu gelangen.
 
-## Merksatz
+## Key takeaway
 Updates schließen Lücken, die Angreifer bereits kennen. Sicherheitsupdates zeitnah installieren, auch wenn der Neustart nervt.
 
 # English

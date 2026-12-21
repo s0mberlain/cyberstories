@@ -1,31 +1,31 @@
 ---
-nummer: 56
-schwierigkeit: schwer
-abteilungen: fuehrung
-bild: 056-the-poisoned-update.svg
+number: 56
+difficulty: hard
+departments: management
+image: 056-the-poisoned-update.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Das vergiftete Update
 
-## Thema
+## Topic
 Lieferkette, Software-Updates, Wahre Begebenheit
 
-## Rätsel
+## Riddle
 Im Sommer 2017 legt ein Angriff weltweit Fabriken, Häfen und Konzerne lahm, darunter eine der größten Reedereien der Welt. Die betroffenen Firmen haben ihre Software brav aktuell gehalten. Genau das wurde ihnen zum Verhängnis.
 
-## Tipp 1
+## Hint 1
 Die Schadsoftware kam über einen vertrauenswürdigen Weg.
 
-## Tipp 2
+## Hint 2
 Ein kleines Softwarehaus in der Ukraine spielt eine wichtige Rolle.
 
-## Lösung
+## Solution
 Angreifer hatten den Update-Server einer in der Ukraine weit verbreiteten Buchhaltungssoftware übernommen. Mit einem ganz normalen Update verteilten sie die Schadsoftware „NotPetya“ an alle Kunden, auch an internationale Firmen mit Niederlassungen dort. Von dort breitete sie sich in Minuten durch die Firmennetze weltweit aus und machte Daten unbrauchbar. Der Schaden wird auf rund zehn Milliarden US-Dollar geschätzt.
 
-## Merksatz
+## Key takeaway
 Auch vertrauenswürdige Software kann zum Einfallstor werden. Darum Netze unterteilen, Rechte begrenzen, Sicherungen getrennt aufbewahren und Notfallpläne üben. Updates bleiben trotzdem wichtig.
 
 # English

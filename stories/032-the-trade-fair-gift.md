@@ -1,31 +1,31 @@
 ---
-nummer: 32
-schwierigkeit: mittel
-abteilungen: vertrieb
-bild: 032-the-trade-fair-gift.svg
+number: 32
+difficulty: medium
+departments: sales
+image: 032-the-trade-fair-gift.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Das Messegeschenk
 
-## Thema
+## Topic
 Manipulierte Hardware
 
-## Rätsel
+## Riddle
 Ein Ingenieur kommt begeistert von einer Fachmesse zurück und benutzt im Büro sein neues Werbegeschenk. Kurz darauf meldet die IT einen infizierten Rechner.
 
-## Tipp 1
+## Hint 1
 Das Werbegeschenk wird am Computer eingesteckt.
 
-## Tipp 2
+## Hint 2
 Es ist nicht nur ein Kabel.
 
-## Lösung
+## Solution
 Am Stand eines angeblichen Ausstellers gab es kostenlose USB-Ladekabel. Im Stecker steckte ein winziger Chip, der sich am Rechner als Tastatur ausgab und in Sekunden Befehle eintippte, die eine Schadsoftware nachluden.
 
-## Merksatz
+## Key takeaway
 Fremde USB-Geräte, auch Kabel, Lüfter und Powerbanks, gehören nicht an Firmenrechner. Werbegeschenke mit USB-Anschluss lieber an der Steckdose nutzen.
 
 # English

@@ -1,31 +1,31 @@
 ---
-nummer: 48
-schwierigkeit: leicht
-abteilungen: produktion
-bild: 048-the-factory-tour.svg
+number: 48
+difficulty: easy
+departments: production
+image: 048-the-factory-tour.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Die Werksführung
 
-## Thema
+## Topic
 Besucher, Industriespionage, Fotos
 
-## Rätsel
+## Riddle
 Eine Delegation besucht das Werk. Handys müssen am Empfang bleiben, und alle halten sich daran. Trotzdem hat ein Wettbewerber kurz darauf Videoaufnahmen der neuen Fertigungslinie.
 
-## Tipp 1
+## Hint 1
 Ein Besucher hat die ganze Zeit sehr genau hingeschaut.
 
-## Tipp 2
+## Hint 2
 Eine Kamera muss nicht wie eine Kamera aussehen.
 
-## Lösung
+## Solution
 Einer der Besucher trug eine smarte Brille mit eingebauter Kamera. Er filmte die gesamte Führung, auch Bildschirme mit Prozessparametern. Niemand achtete darauf, weil alle nur an Handys gedacht hatten.
 
-## Merksatz
+## Key takeaway
 Bei Führungen nur freigegebene Bereiche zeigen und Bildschirme mit sensiblen Daten abdecken. Smarte Brillen, Uhren und ähnliche Geräte fallen ebenfalls unter das Fotoverbot. Auffälligkeiten sofort freundlich ansprechen.
 
 # English

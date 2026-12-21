@@ -1,31 +1,31 @@
 ---
-nummer: 13
-schwierigkeit: leicht
-abteilungen: 
-bild: 013-the-open-door.svg
+number: 13
+difficulty: easy
+departments:
+image: 013-the-open-door.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Die offene Tür
 
-## Thema
+## Topic
 Cloud, Freigaben
 
-## Rätsel
+## Riddle
 Ein Zulieferer meldet sich beim Maschinenbauunternehmen: Er kann plötzlich interne Projektdaten einsehen, um die er nie gebeten hat.
 
-## Tipp 1
+## Hint 1
 Es war ein Versehen, kein Angriff.
 
-## Tipp 2
+## Hint 2
 Der Zulieferer sollte eigentlich nur eine einzige Datei bekommen.
 
-## Lösung
+## Solution
 Ein Projektleiter wollte dem Zulieferer nur eine einzige Zeichnung schicken und teilte dazu einen Link aus dem Cloudspeicher. Versehentlich gab er aber den ganzen Projektordner frei, und zwar für „jeden mit dem Link“. Ohne Passwort und ohne Ablaufdatum. Zum Glück war der Zulieferer ehrlich.
 
-## Merksatz
+## Key takeaway
 Beim Teilen genau prüfen, was freigegeben wird und für wen. Freigabelinks mit Ablaufdatum versehen.
 
 # English

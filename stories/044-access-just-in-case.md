@@ -1,31 +1,31 @@
 ---
-nummer: 44
-schwierigkeit: mittel
-abteilungen: produktion, einkauf
-bild: 044-access-just-in-case.svg
+number: 44
+difficulty: medium
+departments: production, purchasing
+image: 044-access-just-in-case.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Der Zugang für alle Fälle
 
-## Thema
+## Topic
 Fernzugang von Lieferanten
 
-## Rätsel
+## Riddle
 Ein Maschinenbauer wird Opfer von Erpressungssoftware. Die eigene IT ist gut aufgestellt, und niemand im Haus hat auf einen falschen Link geklickt. Die Angreifer kamen trotzdem mit gültigen Zugangsdaten herein.
 
-## Tipp 1
+## Hint 1
 Die Zugangsdaten gehörten keinem eigenen Mitarbeiter.
 
-## Tipp 2
+## Hint 2
 Zuerst wurde ein ganz anderes Unternehmen angegriffen.
 
-## Lösung
+## Solution
 Ein Lieferant betreute mehrere Anlagen per Fernzugang. Dieser Zugang war rund um die Uhr offen und nutzte für alle Kunden dasselbe Konto, ohne zweiten Faktor. Als der Lieferant selbst gehackt wurde, fanden die Angreifer dort die Zugangsdaten und stiegen damit nacheinander bei seinen Kunden ein.
 
-## Merksatz
+## Key takeaway
 Fernzugänge für Dienstleister werden nur bei Bedarf freigeschaltet, sind persönlich, mit zweitem Faktor geschützt und werden protokolliert. Wer einen Lieferanten betreut, fragt genau danach.
 
 # English

@@ -1,31 +1,31 @@
 ---
-nummer: 27
-schwierigkeit: leicht
-abteilungen: produktion
-bild: 027-the-polite-colleague.svg
+number: 27
+difficulty: easy
+departments: production
+image: 027-the-polite-colleague.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Der höfliche Kollege
 
-## Thema
+## Topic
 Zutritt, Tailgating
 
-## Rätsel
+## Riddle
 Ein Mitarbeiter hält einem Mann mit zwei schweren Kartons freundlich die Tür auf. Zwei Wochen später fließen Daten aus dem Firmennetz ab, ohne dass jemand ein Passwort verraten hätte.
 
-## Tipp 1
+## Hint 1
 Der Mann mit den Kartons arbeitet nicht in der Firma.
 
-## Tipp 2
+## Hint 2
 Er hat im Gebäude etwas zurückgelassen.
 
-## Lösung
+## Solution
 Der Mann mit den Kartons war kein Kollege. Im Gebäude steckte er ein unauffälliges Kästchen in eine freie Netzwerkdose hinter einem Kopierer. Das Gerät verband sich über das Mobilfunknetz mit den Angreifern und gab ihnen direkten Zugang ins interne Netz.
 
-## Merksatz
+## Key takeaway
 Wer Unbekannte mit durch die Tür lässt, umgeht jede Zutrittskontrolle. Freundlich nachfragen ist erlaubt: „Zu wem möchten Sie?“
 
 # English

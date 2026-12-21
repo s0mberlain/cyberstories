@@ -1,31 +1,31 @@
 ---
-nummer: 54
-schwierigkeit: schwer
-abteilungen: fuehrung
-bild: 054-the-dream-job.svg
+number: 54
+difficulty: hard
+departments: management
+image: 054-the-dream-job.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Das Traumangebot
 
-## Thema
+## Topic
 Gefälschte Jobangebote, Wahre Begebenheit
 
-## Rätsel
+## Riddle
 Ein Ingenieur eines Luftfahrtzulieferers bekommt über ein Karrierenetzwerk ein unglaublich gutes Jobangebot. Er tritt die Stelle nie an. Für seinen Arbeitgeber wird es trotzdem teuer.
 
-## Tipp 1
+## Hint 1
 Im Bewerbungsprozess musste er eine Datei öffnen.
 
-## Tipp 2
+## Hint 2
 Er öffnete sie auf dem Rechner, der gerade vor ihm stand.
 
-## Lösung
+## Solution
 Der „Personalvermittler“ war ein Angreifer mit gefälschtem Profil. Nach mehreren freundlichen Gesprächen schickte er Unterlagen zur Stelle, angeblich mit Gehaltsangaben. Der Ingenieur öffnete sie auf seinem Firmenlaptop. Die Datei installierte Spionagesoftware, und die Angreifer bekamen Zugang zum Firmennetz. Solche Angriffe auf europäische Luftfahrt- und Rüstungsfirmen wurden 2020 öffentlich bekannt.
 
-## Merksatz
+## Key takeaway
 Private Dinge wie die eigene Jobsuche gehören nicht auf Firmengeräte. Bei unerwarteten Angeboten mit Dateien oder Links misstrauisch bleiben.
 
 # English

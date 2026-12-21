@@ -1,31 +1,31 @@
 ---
-nummer: 18
-schwierigkeit: schwer
-abteilungen: fuehrung
-bild: 018-locked-out.svg
+number: 18
+difficulty: hard
+departments: management
+image: 018-locked-out.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Ausgesperrt
 
-## Thema
+## Topic
 Social Engineering, Identitätsprüfung
 
-## Rätsel
+## Riddle
 Ein langjähriger IT-Mitarbeiter wird entlassen, alle seine Zugänge werden noch am selben Tag gesperrt. Trotzdem steht die Firma wenige Wochen später still.
 
-## Tipp 1
+## Hint 1
 Der Ex-Mitarbeiter hat sich keinen Zugang gehackt, er hat ihn bekommen.
 
-## Tipp 2
+## Hint 2
 Er hat einfach angerufen und sich als jemand anderes ausgegeben.
 
-## Lösung
+## Solution
 Der Ex-Mitarbeiter rief beim IT-Support an und gab sich als externer Dienstleister aus. Weil er Abläufe, Namen und Fachbegriffe kannte, wurde er nicht misstrauisch geprüft und bekam einen neuen Zugang. Damit änderte er die Passwörter von rund 2.500 Mitarbeitern und Lieferanten und sperrte sie aus den IT-Systemen aus.
 
-## Merksatz
+## Key takeaway
 Wer am Telefon Zugänge oder Passwörter verlangt, wird geprüft, egal wie vertraut er klingt. Insiderwissen ist kein Ausweis.
 
 # English

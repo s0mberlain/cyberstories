@@ -1,31 +1,31 @@
 ---
-nummer: 61                     # fortlaufende Nummer, darf nicht doppelt vorkommen
-schwierigkeit: mittel          # leicht, mittel oder schwer
-abteilungen: buero, vertrieb   # optional: produktion, buero, einkauf, vertrieb, fuehrung (oder eine neue)
-bild: 061-my-title.svg       # optional: Datei im Ordner images/. Leer lassen = Platzhalter-Bild
+number: 61                       # fortlaufende Nummer, darf nicht doppelt vorkommen
+difficulty: medium               # easy, medium oder hard
+departments: office, sales       # optional: production, office, purchasing, sales, management (oder eine neue)
+image: 061-my-title.svg          # optional: Datei im Ordner images/. Leer lassen = Platzhalter-Bild
 ---
 
-# Deutsch
+# German
 
-## Titel
-
-
-## Thema
+## Title
 
 
-## Rätsel
+## Topic
 
 
-## Tipp 1
+## Riddle
 
 
-## Tipp 2
+## Hint 1
 
 
-## Lösung
+## Hint 2
 
 
-## Merksatz
+## Solution
+
+
+## Key takeaway
 
 
 # English

@@ -1,31 +1,31 @@
 ---
-nummer: 20
-schwierigkeit: mittel
-abteilungen: 
-bild: 020-the-false-helper.svg
+number: 20
+difficulty: medium
+departments:
+image: 020-the-false-helper.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Falscher Helfer
 
-## Thema
+## Topic
 Schadsoftware, Fake-Anleitungen
 
-## Rätsel
+## Riddle
 Ein Mitarbeiter will sein Computerproblem selbst lösen und sucht im Internet nach Hilfe. Kurz darauf schlagen die Sicherheitssysteme der Firmen-IT Alarm.
 
-## Tipp 1
+## Hint 1
 Die Hilfeseite war nicht echt.
 
-## Tipp 2
+## Hint 2
 Der Mitarbeiter hat selbst etwas in seinen PC eingetippt.
 
-## Lösung
+## Solution
 Die gefundene Hilfeseite war eine Fälschung von Betrügern. Sie forderte dazu auf, einen Befehl zu kopieren und in die Kommandozeile des PCs einzufügen. Statt das Problem zu lösen, lud der Befehl Schadsoftware herunter und führte sie aus.
 
-## Merksatz
+## Key takeaway
 Keine Befehle aus dem Internet kopieren und ausführen. Bei IT-Problemen den eigenen IT-Support fragen.
 
 # English

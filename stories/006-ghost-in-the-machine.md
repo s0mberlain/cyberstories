@@ -1,31 +1,31 @@
 ---
-nummer: 6
-schwierigkeit: leicht
-abteilungen: produktion
-bild: 006-ghost-in-the-machine.svg
+number: 6
+difficulty: easy
+departments: production
+image: 006-ghost-in-the-machine.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Geist in der Maschine
 
-## Thema
+## Topic
 USB-Sticks, Produktion (OT)
 
-## Rätsel
+## Riddle
 Eine CNC-Fräse führt plötzlich fehlerhafte Bewegungen aus. Die Steuerung scheint manipuliert, doch niemand hat etwas am Programm verändert. Der einzige Unterschied zur Vorwoche: In der Halle läuft jetzt Musik.
 
-## Tipp 1
+## Hint 1
 Die Musik kommt nicht aus dem Radio.
 
-## Tipp 2
+## Hint 2
 Wie gelangt Musik an einen Rechner ohne Internet?
 
-## Lösung
+## Solution
 Ein Kollege hatte einen privaten USB-Stick mit Musik an den Maschinenrechner gesteckt, um während der Arbeit Musik zu hören. Auf dem Stick befand sich Schadsoftware, die sich beim Einstecken selbst startete und in der Steuerungssoftware einnistete. Die Maschine reagierte auf falsche Befehle, die Produktion stand still.
 
-## Merksatz
+## Key takeaway
 Private USB-Sticks haben an Firmenrechnern und erst recht an Maschinen nichts zu suchen.
 
 # English

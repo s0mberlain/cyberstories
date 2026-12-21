@@ -1,31 +1,31 @@
 ---
-nummer: 24
-schwierigkeit: mittel
-abteilungen: einkauf
-bild: 024-the-night-of-a-thousand-requests.svg
+number: 24
+difficulty: medium
+departments: purchasing
+image: 024-the-night-of-a-thousand-requests.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Die Nacht der tausend Anfragen
 
-## Thema
+## Topic
 Mehr-Faktor-Authentifizierung, Wahre Begebenheit
 
-## Rätsel
+## Riddle
 Ein Mitarbeiter wird nachts immer wieder von seinem Handy geweckt. Irgendwann tippt er genervt auf „Ja“. Am nächsten Morgen ist das Firmennetz in fremder Hand.
 
-## Tipp 1
+## Hint 1
 Das Handy zeigte Anmeldeanfragen.
 
-## Tipp 2
+## Hint 2
 Die Angreifer kannten das Passwort schon, ihnen fehlte nur sein „Ja“.
 
-## Lösung
+## Solution
 Angreifer kannten sein Passwort bereits. Ihnen fehlte nur noch die Bestätigung per App (Zwei-Faktor-Anmeldung). Also lösten sie immer wieder Anmeldeversuche aus, bis der Mitarbeiter eine der Anfragen bestätigte, nur damit endlich Ruhe ist. So ähnlich gelangten Angreifer 2022 auch in das Netz eines großen Fahrdienstvermittlers.
 
-## Merksatz
+## Key takeaway
 Nur Anmeldungen bestätigen, die man gerade selbst ausgelöst hat. Unerwartete Anfragen sofort der IT melden: Dann ist das Passwort schon bekannt.
 
 # English

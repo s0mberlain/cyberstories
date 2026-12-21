@@ -1,31 +1,31 @@
 ---
-nummer: 3
-schwierigkeit: mittel
-abteilungen: 
-bild: 003-the-silent-dismissal.svg
+number: 3
+difficulty: medium
+departments:
+image: 003-the-silent-dismissal.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Die stille Kündigung
 
-## Thema
+## Topic
 Passwörter, Innentäter
 
-## Rätsel
+## Riddle
 Ein Mitarbeiter kommt morgens ins Werk, doch sein Ausweis öffnet keine Tür mehr und sein Firmenkonto ist gesperrt. Gekündigt hat ihm niemand, und doch ist er digital „verschwunden“.
 
-## Tipp 1
+## Hint 1
 Ein Kollege steckt dahinter, aus persönlichen Gründen.
 
-## Tipp 2
+## Hint 2
 Das Personalsystem steuert automatisch Ausweise und Konten.
 
-## Lösung
+## Solution
 Ein neidischer Kollege hatte das Passwort des Mitarbeiters auf einem Post-it am Monitor gefunden. Damit meldete er sich im Personalsystem an, trug den Kollegen als ausgeschieden ein und löste so automatisch die Sperrung von Ausweis und Konto aus.
 
-## Merksatz
+## Key takeaway
 Ein Passwort am Monitor ist ein Passwort für alle. Wer das Konto eines anderen nutzt, handelt in dessen Namen.
 
 # English

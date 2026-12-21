@@ -1,31 +1,31 @@
 ---
-nummer: 55
-schwierigkeit: leicht
-abteilungen: buero
-bild: 055-the-application.svg
+number: 55
+difficulty: easy
+departments: office
+image: 055-the-application.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Die Bewerbung
 
-## Thema
+## Topic
 Schadsoftware in Anhängen, Personalabteilung
 
-## Rätsel
+## Riddle
 Die Personalabteilung sucht dringend Fachkräfte und freut sich über jede Bewerbung. An einem Montag kommen gleich drei, am Dienstag sind alle Laufwerke der Firma verschlüsselt.
 
-## Tipp 1
+## Hint 1
 Die Bewerbungen sahen völlig normal aus.
 
-## Tipp 2
+## Hint 2
 Das Problem war die Art des Anhangs.
 
-## Lösung
+## Solution
 Die Bewerbungen kamen als gepacktes Archiv mit Passwort, angeblich „aus Datenschutzgründen“. Darin lag statt eines Lebenslaufs ein Programm, das nur wie ein PDF aussah. Weil das Archiv verschlüsselt war, konnte der Virenschutz es nicht prüfen. Ein Doppelklick startete die Erpressungssoftware.
 
-## Merksatz
+## Key takeaway
 Bewerbungen möglichst nur über das Bewerberportal annehmen. Vorsicht bei Archiven mit Passwort und bei Dateien, die sich nicht wie Dokumente verhalten. Im Zweifel die IT fragen.
 
 # English

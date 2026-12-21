@@ -1,31 +1,31 @@
 ---
-nummer: 11
-schwierigkeit: leicht
-abteilungen: 
-bild: 011-the-see-through-influencer.svg
+number: 11
+difficulty: easy
+departments:
+image: 011-the-see-through-influencer.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Der gläserne Influencer
 
-## Thema
+## Topic
 Webcams, Standardpasswörter
 
-## Rätsel
+## Riddle
 Ein Influencer bemerkt, dass private Details aus seinem Alltag in einem Forum auftauchen, obwohl er sie nie gepostet hat.
 
-## Tipp 1
+## Hint 1
 Jemand schaut tatsächlich zu.
 
-## Tipp 2
+## Hint 2
 Das Gerät steht in der Wohnung und wird längst nicht mehr benutzt.
 
-## Lösung
+## Solution
 In seiner Wohnung hing noch eine alte Webcam, die er längst vergessen hatte. Sie war weiterhin mit dem WLAN verbunden und mit dem Standardpasswort des Herstellers über das Internet erreichbar. Ein Fan entdeckte sie, beobachtete wochenlang den Alltag des Influencers und veröffentlichte, was er sah.
 
-## Merksatz
+## Key takeaway
 Standardpasswörter immer ändern. Geräte, die nicht mehr genutzt werden, vom Netz trennen.
 
 # English

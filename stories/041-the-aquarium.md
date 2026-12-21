@@ -1,31 +1,31 @@
 ---
-nummer: 41
-schwierigkeit: mittel
-abteilungen: fuehrung
-bild: 041-the-aquarium.svg
+number: 41
+difficulty: medium
+departments: management
+image: 041-the-aquarium.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Das Aquarium
 
-## Thema
+## Topic
 Vernetzte Geräte, Gebäudetechnik, Wahre Begebenheit
 
-## Rätsel
+## Riddle
 Ein Casino in Nordamerika gibt viel Geld für IT-Sicherheit aus. Trotzdem landet die Liste seiner wichtigsten Kunden bei Unbekannten. Die Spur führt zu den Fischen in der Eingangshalle.
 
-## Tipp 1
+## Hint 1
 Im Aquarium steckte mehr Technik als nur eine Pumpe.
 
-## Tipp 2
+## Hint 2
 Das Gerät hing im selben Netz wie die Server des Casinos.
 
-## Lösung
+## Solution
 Das Aquarium hatte ein vernetztes Thermometer, das Wassertemperatur und Fütterung an den Hersteller meldete. Es hing im selben Netzwerk wie die übrigen Systeme. Angreifer übernahmen das schlecht geschützte Gerät, gelangten darüber ins Netz und luden rund 10 Gigabyte Daten herunter, darunter die Datenbank der Großkunden. Eine Sicherheitsfirma machte den Fall 2017 öffentlich.
 
-## Merksatz
+## Key takeaway
 Jedes vernetzte Gerät ist ein Computer, auch Thermometer, Kaffeemaschine oder Klimaanlage. Solche Geräte kommen nur mit Freigabe der IT ans Netz und gehören in ein eigenes, abgetrenntes Netz.
 
 # English

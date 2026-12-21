@@ -1,31 +1,31 @@
 ---
-nummer: 4
-schwierigkeit: schwer
-abteilungen: fuehrung
-bild: 004-the-fake-invitation.svg
+number: 4
+difficulty: hard
+departments: management
+image: 004-the-fake-invitation.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Die falsche Einladung
 
-## Thema
+## Topic
 Phishing, KI, Deepfake
 
-## Rätsel
+## Riddle
 Mehrere Ingenieure erscheinen nicht zum wöchentlichen Jour fixe. Stattdessen sitzen sie in einem anderen Online-Meeting, in dem ihr „Teamleiter“ ungewöhnlich viele Fragen zu Projektdetails stellt.
 
-## Tipp 1
+## Hint 1
 Die Einladung kam nicht vom Teamleiter.
 
-## Tipp 2
+## Hint 2
 Auch Gesicht und Stimme im Meeting waren nicht echt.
 
-## Lösung
+## Solution
 Die Ingenieure hatten eine gefälschte Kalendereinladung erhalten. Angreifer hatten sie mit KI im typischen Schreibstil des Teamleiters formuliert und kurz vor den echten Termin gelegt. Im Meeting saß kein echter Mensch, sondern ein KI-generierter Deepfake des Teamleiters, der gezielt Entwicklungsdaten abfragte.
 
-## Merksatz
+## Key takeaway
 Auch Einladungen können gefälscht sein. Bei geänderten Terminen oder fremden Meeting-Links lieber kurz beim Absender nachfragen, über einen bekannten Weg.
 
 # English

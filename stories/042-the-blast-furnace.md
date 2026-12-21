@@ -1,31 +1,31 @@
 ---
-nummer: 42
-schwierigkeit: schwer
-abteilungen: produktion, fuehrung
-bild: 042-the-blast-furnace.svg
+number: 42
+difficulty: hard
+departments: production, management
+image: 042-the-blast-furnace.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Der Hochofen
 
-## Thema
+## Topic
 Trennung von Büro- und Produktionsnetz, Wahre Begebenheit
 
-## Rätsel
+## Riddle
 In einem deutschen Stahlwerk lässt sich ein Hochofen nicht mehr geregelt herunterfahren. Die Anlage wird schwer beschädigt. Angefangen hat alles mit einer E-Mail im Büro.
 
-## Tipp 1
+## Hint 1
 Die E-Mail war gezielt an einzelne Beschäftigte des Werks geschickt worden.
 
-## Tipp 2
+## Hint 2
 Vom Büronetz gab es einen Weg bis in die Steuerung der Anlagen.
 
-## Lösung
+## Solution
 Angreifer schickten gezielte Phishing-E-Mails an Beschäftigte und verschafften sich so Zugang zum Büronetz. Von dort arbeiteten sie sich Schritt für Schritt bis in die Produktionsnetze vor. Immer mehr Steuerungskomponenten fielen aus, und der Hochofen konnte nicht mehr kontrolliert heruntergefahren werden. Das Bundesamt für Sicherheit in der Informationstechnik (BSI) beschrieb den Fall in seinem Lagebericht 2014.
 
-## Merksatz
+## Key takeaway
 Ein Klick im Büro kann eine Maschine in der Halle treffen. Büro- und Produktionsnetz gehören getrennt, und verdächtige E-Mails werden sofort gemeldet, nicht nur gelöscht.
 
 # English

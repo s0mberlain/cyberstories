@@ -2,9 +2,9 @@
 """Baut aus dem Ordner stories/ die Webapp, die Druck-PDFs (Deutsch und Englisch) und die Startseite index.html.
 
 Aufruf aus dem Projektordner:
-    python3 tools/build.py            prüfen und alles bauen
-    python3 tools/build.py --pruefen  nur prüfen, nichts bauen
-    python3 tools/build.py --ohne-pdf Webapp und Startseite bauen, PDFs nicht anfassen
+    python3 tools/build.py           prüfen und alles bauen
+    python3 tools/build.py --check   nur prüfen, nichts bauen
+    python3 tools/build.py --no-pdf  Webapp und Startseite bauen, PDFs nicht anfassen
 
 Ergebnisse landen in dist/.
 """
@@ -25,7 +25,23 @@ BILDER = GESCHICHTEN / "images"
 AUSGABE = PROJEKT / "dist"
 PLATZHALTER = "_placeholder.svg"
 
-STUFEN = ("leicht", "mittel", "schwer")
+STUFEN = ("leicht", "mittel", "schwer")  # interne Werte, die Webapp und Druck verwenden
+
+# Felder im Kopfbereich der Geschichten. Dokumentiert sind die englischen Namen,
+# die früheren deutschen werden weiter angenommen.
+KOPF_FELDER = {
+    "number": "nummer", "nummer": "nummer",
+    "difficulty": "schwierigkeit", "schwierigkeit": "schwierigkeit",
+    "departments": "abteilungen", "abteilungen": "abteilungen",
+    "image": "bild", "bild": "bild",
+}
+SCHWIERIGKEIT = {"easy": "leicht", "medium": "mittel", "hard": "schwer",
+                 "leicht": "leicht", "mittel": "mittel", "schwer": "schwer"}
+# Bekannte Abteilungen und ihr interner Schlüssel. Andere Namen gehen unverändert durch
+# und erscheinen in der Webapp als zusätzlicher Filter.
+ABTEILUNGEN = {"production": "produktion", "office": "buero", "purchasing": "einkauf",
+               "sales": "vertrieb", "management": "fuehrung"}
+
 # Überschriften in den Geschichten-Dateien und das Feld, das sie füllen.
 FELDER = {
     "titel": "titel", "title": "titel",
@@ -37,6 +53,8 @@ FELDER = {
     "merksatz": "merksatz", "key takeaway": "merksatz",
 }
 PFLICHT = ("titel", "raetsel", "tipp1", "tipp2", "loesung", "merksatz")
+PFLICHT_NAMEN = {"titel": "Title", "raetsel": "Riddle", "tipp1": "Hint 1", "tipp2": "Hint 2",
+                 "loesung": "Solution", "merksatz": "Key takeaway"}
 SPRACHEN = {"deutsch": "de", "german": "de", "english": "en", "englisch": "en"}
 
 
@@ -56,23 +74,28 @@ def lies_geschichte(pfad):
             if ":" not in zeile:
                 raise Fehler(f"Zeile im Kopfbereich ohne Doppelpunkt: „{zeile}“")
             k, v = zeile.split(":", 1)
-            kopf[k.strip().lower()] = v.strip()
+            feld = KOPF_FELDER.get(k.strip().lower())
+            if not feld:
+                raise Fehler(f"Unbekanntes Feld „{k.strip()}“ im Kopfbereich. Erlaubt: number, difficulty, departments, image.")
+            kopf[feld] = v.strip()
 
     try:
         nr = int(kopf.get("nummer", ""))
     except ValueError:
-        raise Fehler("„nummer“ fehlt oder ist keine Zahl.")
-    stufe = kopf.get("schwierigkeit", "").lower()
-    if stufe not in STUFEN:
-        raise Fehler(f"„schwierigkeit“ muss leicht, mittel oder schwer sein, nicht „{stufe}“.")
+        raise Fehler("„number“ fehlt oder ist keine Zahl.")
+    wert = kopf.get("schwierigkeit", "").lower()
+    stufe = SCHWIERIGKEIT.get(wert)
+    if not stufe:
+        raise Fehler(f"„difficulty“ muss easy, medium oder hard sein, nicht „{wert}“.")
     abteilungen = [a.strip().lower() for a in kopf.get("abteilungen", "").split(",") if a.strip()]
+    abteilungen = [ABTEILUNGEN.get(a, a) for a in abteilungen]
 
     texte = {}
     for block in re.split(r"(?m)^# ", "\n" + m.group(2))[1:]:
         name, _, rest = block.partition("\n")
         sprache = SPRACHEN.get(name.strip().lower())
         if not sprache:
-            raise Fehler(f"Unbekannter Sprachabschnitt „# {name.strip()}“. Erlaubt: # Deutsch, # English.")
+            raise Fehler(f"Unbekannter Sprachabschnitt „# {name.strip()}“. Erlaubt: # German, # English.")
         felder = {}
         for teil in re.split(r"(?m)^## ", "\n" + rest)[1:]:
             ueberschrift, _, inhalt = teil.partition("\n")
@@ -84,7 +107,7 @@ def lies_geschichte(pfad):
             continue  # leerer Abschnitt aus der Vorlage zählt als nicht übersetzt
         fehlt = [f for f in PFLICHT if not felder.get(f)]
         if fehlt:
-            raise Fehler(f"Im Abschnitt {name.strip()} fehlen: {', '.join(fehlt)}.")
+            raise Fehler(f"Im Abschnitt {name.strip()} fehlen: {', '.join(PFLICHT_NAMEN[f] for f in fehlt)}.")
         texte[sprache] = {
             "titel": felder["titel"], "thema": felder.get("thema", ""), "raetsel": felder["raetsel"],
             "tipps": [felder["tipp1"], felder["tipp2"]], "loesung": felder["loesung"], "merksatz": felder["merksatz"],
@@ -366,8 +389,8 @@ def baue_pdf(quelle, ziel):
 
 
 def main():
-    nur_pruefen = "--pruefen" in sys.argv
-    ohne_pdf = "--ohne-pdf" in sys.argv
+    nur_pruefen = "--check" in sys.argv or "--pruefen" in sys.argv
+    ohne_pdf = "--no-pdf" in sys.argv or "--ohne-pdf" in sys.argv
     karten, fehler = lies_alle()
     print(f"{len(karten)} Geschichten gelesen.")
     for c in karten:

@@ -1,31 +1,31 @@
 ---
-nummer: 36
-schwierigkeit: mittel
-abteilungen: einkauf
-bild: 036-a-bargain-online.svg
+number: 36
+difficulty: medium
+departments: purchasing
+image: 036-a-bargain-online.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Schnäppchen auf dem Kleinanzeigenmarkt
 
-## Thema
+## Topic
 Entsorgung von Altgeräten
 
-## Rätsel
+## Riddle
 Ein Student kauft für wenig Geld einen gebrauchten Bürokopierer. Kurz darauf meldet er sich bei einer Zeitung.
 
-## Tipp 1
+## Hint 1
 Der Student fand etwas im Gerät.
 
-## Tipp 2
+## Hint 2
 Kopierer haben ein Gedächtnis.
 
-## Lösung
+## Solution
 Der Kopierer stammte aus der Firma und war beim Austausch an einen Händler gegeben worden. Was niemand bedacht hatte: Der Kopierer hatte eine eingebaute Festplatte, die jedes gescannte und kopierte Dokument speicherte. Darauf fanden sich Personalakten, Verträge und Konstruktionszeichnungen.
 
-## Merksatz
+## Key takeaway
 Geräte mit Speicher, also auch Kopierer, Drucker, Handys und Maschinensteuerungen, vor der Entsorgung sicher löschen lassen.
 
 # English

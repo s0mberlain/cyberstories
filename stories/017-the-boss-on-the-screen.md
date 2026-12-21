@@ -1,31 +1,31 @@
 ---
-nummer: 17
-schwierigkeit: mittel
-abteilungen: einkauf
-bild: 017-the-boss-on-the-screen.svg
+number: 17
+difficulty: medium
+departments: purchasing
+image: 017-the-boss-on-the-screen.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Der Chef im Bildschirm
 
-## Thema
+## Topic
 Deepfake, CEO-Betrug, Wahre Begebenheit
 
-## Rätsel
+## Riddle
 Nach einer Videokonferenz mit dem Chef und mehreren Kollegen überweist die Buchhaltung eilig eine große Summe ins Ausland. Später stellt sich heraus: Keiner der Teilnehmer wusste etwas von dem Call.
 
-## Tipp 1
+## Hint 1
 Keiner der Kollegen im Call war echt.
 
-## Tipp 2
+## Hint 2
 Mit KI kann man Gesicht und Stimme nachmachen.
 
-## Lösung
+## Solution
 Bis auf die Buchhaltung waren alle Teilnehmer des Videocalls Deepfakes. Angreifer hatten Gesichter und Stimmen aus öffentlichen Videos mit KI nachgebildet. Der „Chef“ betonte, die Sache sei dringend und streng vertraulich. Ein ähnlicher Fall kostete 2024 ein internationales Ingenieurbüro rund 25 Millionen US-Dollar.
 
-## Merksatz
+## Key takeaway
 Bei Zahlungsaufforderungen mit Zeitdruck und Geheimhaltung immer über einen bekannten Weg zurückrufen. Ungewöhnliche Zahlungen brauchen eine zweite Freigabe.
 
 # English

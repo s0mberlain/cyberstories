@@ -1,31 +1,31 @@
 ---
-nummer: 26
-schwierigkeit: mittel
-abteilungen: fuehrung
-bild: 026-the-backup-that-wasnt.svg
+number: 26
+difficulty: medium
+departments: management
+image: 026-the-backup-that-wasnt.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Die Sicherung, die keine war
 
-## Thema
+## Topic
 Datensicherung, Ransomware
 
-## Rätsel
+## Riddle
 Nach einem Hackerangriff sind alle Server verschlüsselt. Die IT bleibt gelassen, denn es gibt ja tägliche Backups. Eine Stunde später ist die Gelassenheit vorbei.
 
-## Tipp 1
+## Hint 1
 Die Backups gibt es nicht mehr.
 
-## Tipp 2
+## Hint 2
 Die Angreifer kamen an die Sicherungen genauso leicht heran wie an die Server.
 
-## Lösung
+## Solution
 Die Sicherungen lagen auf einem Speicher im selben Netzwerk und waren mit demselben Administratorkonto erreichbar. Die Angreifer hatten zuerst die Backups gelöscht und erst danach die Server verschlüsselt.
 
-## Merksatz
+## Key takeaway
 Mindestens eine Sicherung muss getrennt vom Netz oder unveränderbar aufbewahrt werden. Und die Wiederherstellung muss regelmäßig geübt werden.
 
 # English

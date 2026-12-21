@@ -1,31 +1,31 @@
 ---
-nummer: 57
-schwierigkeit: leicht
-abteilungen: vertrieb
-bild: 057-the-badge-online.svg
+number: 57
+difficulty: easy
+departments: sales
+image: 057-the-badge-online.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Der Ausweis im Netz
 
-## Thema
+## Topic
 Werksausweise, Social Media
 
-## Rätsel
+## Riddle
 Eine neue Mitarbeiterin postet stolz ein Foto von ihrem ersten Arbeitstag. Wenige Wochen später läuft ein Fremder durchs Werk, mit einem Ausweis, der genauso aussieht wie ihrer.
 
-## Tipp 1
+## Hint 1
 Auf dem Foto war mehr zu sehen als ihr Lächeln.
 
-## Tipp 2
+## Hint 2
 Für einen Ausweis, den man nur ansieht, reicht ein guter Drucker.
 
-## Lösung
+## Solution
 Auf dem Foto trug sie ihren Werksausweis gut sichtbar am Band. Ein Angreifer übernahm Layout, Logo und Farben und druckte sich einen eigenen Ausweis. Elektronisch funktionierte der nicht. Doch durch Türen, die ihm freundlich aufgehalten wurden, und überall dort, wo nur hingeschaut wird, kam er problemlos.
 
-## Merksatz
+## Key takeaway
 Werksausweise nicht fotografieren und nicht posten, außerhalb des Werks einstecken. Unbekannte im Werk freundlich ansprechen, auch wenn ihr Ausweis echt aussieht.
 
 # English

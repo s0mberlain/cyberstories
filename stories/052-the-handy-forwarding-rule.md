@@ -1,31 +1,31 @@
 ---
-nummer: 52
-schwierigkeit: mittel
-abteilungen: fuehrung
-bild: 052-the-handy-forwarding-rule.svg
+number: 52
+difficulty: medium
+departments: management
+image: 052-the-handy-forwarding-rule.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Die praktische Weiterleitung
 
-## Thema
+## Topic
 Schatten-IT, private Konten
 
-## Rätsel
+## Riddle
 Ein Abteilungsleiter will im Urlaub erreichbar sein, ohne den Firmenlaptop mitzunehmen. Monate später tauchen interne Verträge im Internet auf. Sein Firmenkonto wurde nie gehackt.
 
-## Tipp 1
+## Hint 1
 Die Verträge lagen längst nicht mehr nur in der Firma.
 
-## Tipp 2
+## Hint 2
 Sein privates E-Mail-Konto hatte ein altes Passwort, das er auch anderswo nutzte.
 
-## Lösung
+## Solution
 Er hatte eine Regel eingerichtet, die alle Firmen-E-Mails automatisch an seine private Adresse weiterleitete. Das private Konto war mit einem alten, mehrfach genutzten Passwort geschützt und wurde übernommen. Dort lagen Tausende Firmen-E-Mails samt Anhängen.
 
-## Merksatz
+## Key takeaway
 Firmendaten bleiben in Firmensystemen: keine Weiterleitung an private Konten, keine privaten Cloud-Speicher. Für unterwegs gibt es freigegebene Lösungen der IT.
 
 # English

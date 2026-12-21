@@ -1,31 +1,31 @@
 ---
-nummer: 34
-schwierigkeit: mittel
-abteilungen: 
-bild: 034-the-fitness-password.svg
+number: 34
+difficulty: medium
+departments:
+image: 034-the-fitness-password.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Das Fitness-Passwort
 
-## Thema
+## Topic
 Passwort-Wiederverwendung
 
-## Rätsel
+## Riddle
 Ein Mitarbeiter hat sich in einer Fitness-App angemeldet, um mehr Sport zu machen. Ein halbes Jahr später meldet sich jemand mit seinem Konto im Firmennetz an.
 
-## Tipp 1
+## Hint 1
 Die Fitness-App wurde gehackt.
 
-## Tipp 2
+## Hint 2
 Der Mitarbeiter ist bei Passwörtern nicht besonders kreativ.
 
-## Lösung
+## Solution
 Die Fitness-App wurde gehackt und die Zugangsdaten aller Nutzer im Internet veröffentlicht. Der Mitarbeiter hatte dort dieselbe E-Mail-Adresse und dasselbe Passwort wie für sein Firmenkonto verwendet. Angreifer probieren solche Listen automatisch bei vielen Diensten aus.
 
-## Merksatz
+## Key takeaway
 Jedes Konto braucht ein eigenes Passwort. Ein Passwort-Manager merkt sie sich für einen.
 
 # English

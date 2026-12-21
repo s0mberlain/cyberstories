@@ -1,31 +1,31 @@
 ---
-nummer: 19
-schwierigkeit: schwer
-abteilungen: fuehrung
-bild: 019-nothing-works-without-me.svg
+number: 19
+difficulty: hard
+departments: management
+image: 019-nothing-works-without-me.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Ohne mich geht nichts
 
-## Thema
+## Topic
 Innentäter, Sabotage
 
-## Rätsel
+## Riddle
 Als einem Mitarbeiter Zuständigkeiten entzogen werden, stürzen plötzlich immer wieder Server ab. Am Tag nach seiner Kündigung kann sich niemand mehr im Unternehmen anmelden.
 
-## Tipp 1
+## Hint 1
 Der Mitarbeiter hat die Probleme selbst verursacht, aus Frust.
 
-## Tipp 2
+## Hint 2
 Ein Programm wartete darauf, dass sein Konto gesperrt wird.
 
-## Lösung
+## Solution
 Aus Frust hatte der Entwickler eigene Schadsoftware auf den Servern versteckt, die sie immer wieder überlastete. Zusätzlich baute er einen „Kill Switch“ ein: ein Programm, das prüfte, ob sein Konto noch aktiv ist. Als sein Konto nach der Kündigung gesperrt wurde, sperrte das Programm automatisch die Konten aller anderen Mitarbeiter.
 
-## Merksatz
+## Key takeaway
 Kritische Änderungen an Systemen sollte nie eine Person allein vornehmen können. Vier-Augen-Prinzip und regelmäßige Kontrollen schützen auch vor Innentätern.
 
 # English

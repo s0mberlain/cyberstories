@@ -1,31 +1,31 @@
 ---
-nummer: 45
-schwierigkeit: mittel
-abteilungen: vertrieb
-bild: 045-the-new-key-account.svg
+number: 45
+difficulty: medium
+departments: sales
+image: 045-the-new-key-account.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Der neue Großkunde
 
-## Thema
+## Topic
 Industriespionage, CAD-Daten
 
-## Rätsel
+## Riddle
 Der Vertrieb freut sich über eine große Anfrage eines neuen Kunden. Das Angebot geht raus, der Auftrag kommt nie. Ein Jahr später steht auf einer Messe eine fast identische Maschine, zu einem Drittel des Preises.
 
-## Tipp 1
+## Hint 1
 Der Kunde wollte für das Angebot ungewöhnlich viele Unterlagen.
 
-## Tipp 2
+## Hint 2
 Den Kunden gab es nur auf dem Papier.
 
-## Lösung
+## Solution
 Der „Kunde“ war eine Tarnfirma mit Website und Briefkopf. Für ein „genaues Angebot“ verlangte sie vollständige 3D-CAD-Modelle, Stücklisten und Fertigungszeichnungen. Der Vertrieb schickte alles, um den Auftrag nicht zu gefährden. Ein Wettbewerber baute die Maschine danach einfach nach.
 
-## Merksatz
+## Key takeaway
 Für ein Angebot reichen meist Übersichtszeichnungen und Datenblätter. Detaillierte CAD-Daten gehen nur nach Prüfung des Kunden, mit Geheimhaltungsvereinbarung und Freigabe hinaus.
 
 # English

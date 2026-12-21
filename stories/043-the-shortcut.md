@@ -1,31 +1,31 @@
 ---
-nummer: 43
-schwierigkeit: mittel
-abteilungen: produktion
-bild: 043-the-shortcut.svg
+number: 43
+difficulty: medium
+departments: production
+image: 043-the-shortcut.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Der kurze Draht
 
-## Thema
+## Topic
 Produktion (OT), Schatten-Fernzugang
 
-## Rätsel
+## Riddle
 Ein Instandhalter will am Wochenende nicht mehr extra ins Werk fahren. Ein paar Wochen später ändern sich an einer Spritzgießmaschine nachts die Temperaturwerte, und eine ganze Charge ist Ausschuss.
 
-## Tipp 1
+## Hint 1
 Der Instandhalter hat sich eine eigene Abkürzung gebaut.
 
-## Tipp 2
+## Hint 2
 Das Gerät dafür hat weniger als 50 Euro gekostet.
 
-## Lösung
+## Solution
 Der Instandhalter hatte einen kleinen Mobilfunk-Router an die Maschinensteuerung gesteckt, um von zu Hause aus nachsehen zu können. An der IT vorbei war die Steuerung damit direkt aus dem Internet erreichbar, ohne Passwort. Spezielle Suchmaschinen finden und listen solche Geräte automatisch. Jemand stieß darauf und verstellte die Sollwerte.
 
-## Merksatz
+## Key takeaway
 Keine eigenen Zugänge zu Maschinen basteln, auch nicht in guter Absicht. Fernzugriff gibt es nur über den offiziellen, geprüften Weg der IT.
 
 # English

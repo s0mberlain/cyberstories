@@ -1,31 +1,31 @@
 ---
-nummer: 29
-schwierigkeit: mittel
-abteilungen: vertrieb
-bild: 029-free-wi-fi.svg
+number: 29
+difficulty: medium
+departments: sales
+image: 029-free-wi-fi.svg
 ---
 
-# Deutsch
+# German
 
-## Titel
+## Title
 Kostenloses WLAN
 
-## Thema
+## Topic
 Öffentliches WLAN, Reisen
 
-## Rätsel
+## Riddle
 Ein Vertriebler sitzt in der Hotellobby und arbeitet wie immer an seinen Angeboten. Am nächsten Tag unterbietet ein Mitbewerber sein Angebot auf den Euro genau.
 
-## Tipp 1
+## Hint 1
 Der Fehler passierte bei der Verbindung mit dem Internet.
 
-## Tipp 2
+## Hint 2
 Nicht jedes WLAN mit dem Namen des Hotels gehört auch dem Hotel.
 
-## Lösung
+## Solution
 In der Lobby gab es zwei WLANs mit fast gleichem Namen. Eines davon hatte ein Angreifer mit einem kleinen Gerät aufgespannt. Weil der Vertriebler sich ohne VPN verband, konnte der Angreifer den Datenverkehr mitlesen und sich in sein Webmail-Konto einloggen.
 
-## Merksatz
+## Key takeaway
 In öffentlichen WLANs immer das Firmen-VPN nutzen, oder besser den Hotspot des eigenen Diensthandys.
 
 # English
