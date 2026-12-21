@@ -19,6 +19,9 @@ Topics range from phishing, invoice fraud and deepfakes to passwords, updates an
 
 ## Quick start
 
+### Hosted Version
+A hosted version can be found at [Cyberstories](https://cyberstories.eu)
+
 ### Play in the browser
 
 Download [`dist/Cyberstories_Game.html`](dist/Cyberstories_Game.html) and open it with a double-click. Switch between German and English with DE / EN at the top right.
