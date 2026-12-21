@@ -1,0 +1,735 @@
+<title>Cyberstories</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/*SCHRIFTEN*/
+/* Layout: helle, ruhige Fläche mit klar getrennten Bereichen. Übersicht = Kopf mit Fortschritt,
+   Filterleiste, Kartenraster. Spielansicht = große Rätselkarte (für den Beamer) links,
+   ein einziges Bedienfeld rechts, Lösung darunter. Hell und dunkel, Akzent Cyber-Blau. */
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --surface-2: #eef2f6;
+  --ink: #0e1621;
+  --mute: #5a6673;
+  --line: #dce2e9;
+  --akzent: #0085c7;
+  --akzent-ink: #006da3;
+  --akzent-soft: #e2f1f9;
+  --akzent-fill: #006da3;
+  --on-akzent: #ffffff;
+  --warn: #c8362b;
+  --header-bg: rgba(255, 255, 255, .86);
+  --dots: rgba(14, 22, 33, .13);
+  --shadow: 0 1px 2px rgba(14, 22, 33, .05), 0 10px 30px -12px rgba(14, 22, 33, .14);
+  --shadow-lift: 0 2px 4px rgba(14, 22, 33, .06), 0 18px 40px -16px rgba(14, 22, 33, .25);
+  --display: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  --r-lg: 18px; --r-md: 12px; --r-sm: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0f15; --surface: #121a23; --surface-2: #19232e; --ink: #e7edf3; --mute: #97a4b1; --line: #253241;
+    --akzent: #2fa4de; --akzent-ink: #62bdea; --akzent-fill: #2fa4de; --akzent-soft: #0f2a3b; --on-akzent: #04131c; --warn: #ff6f61;
+    --header-bg: rgba(10, 15, 21, .82); --dots: rgba(231, 237, 243, .10);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px -12px rgba(0, 0, 0, .6);
+    --shadow-lift: 0 2px 4px rgba(0, 0, 0, .35), 0 18px 40px -16px rgba(0, 0, 0, .7);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a0f15; --surface: #121a23; --surface-2: #19232e; --ink: #e7edf3; --mute: #97a4b1; --line: #253241;
+  --akzent: #2fa4de; --akzent-ink: #62bdea; --akzent-fill: #2fa4de; --akzent-soft: #0f2a3b; --on-akzent: #04131c; --warn: #ff6f61;
+  --header-bg: rgba(10, 15, 21, .82); --dots: rgba(231, 237, 243, .10);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px -12px rgba(0, 0, 0, .6);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, .35), 0 18px 40px -16px rgba(0, 0, 0, .7);
+  color-scheme: dark;
+}
+html, body { min-height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; border-radius: 6px; }
+.ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Kopfleiste */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--header-bg); }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--header-bg);
+  backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--line); }
+.top-in { display: flex; align-items: center; gap: 12px 20px; padding-block: 10px; max-width: 1360px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.brand { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; padding: 4px 0;
+  font-family: var(--mono); font-weight: 700; letter-spacing: .2em; font-size: 14px; color: var(--ink); }
+.brand > span:last-child { color: inherit; } .brand > span:last-child span { color: var(--akzent-ink); }
+.brand-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--ink); display: grid; place-items: center; }
+.brand-mark svg { width: 16px; height: 16px; fill: none; stroke: var(--akzent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.seg { display: inline-flex; padding: 3px; gap: 2px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; }
+.seg button { border: 0; background: none; color: var(--mute); padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-current="true"], .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(14, 22, 33, .14); font-weight: 600; }
+.nav { margin-left: auto; }
+.lang button { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; padding: 6px 11px; }
+
+main { max-width: 1360px; margin: 0 auto; padding-block: 32px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+h1.page { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4.2vw, 50px); letter-spacing: -.03em; line-height: 1.04; margin: 0; text-wrap: balance; }
+.lead { font-size: clamp(16px, 1.4vw, 19px); color: var(--mute); max-width: 56ch; margin: 12px 0 0; text-wrap: pretty; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--akzent-ink);
+  background: var(--akzent-soft); padding: 4px 10px; border-radius: 999px; margin: 0 0 14px; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); background: var(--surface);
+  padding: 10px 16px; font-weight: 600; font-size: 15px; border-radius: var(--r-sm); color: var(--ink); line-height: 1.2;
+  transition: background .15s, border-color .15s, transform .1s; }
+.btn:hover { border-color: var(--mute); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--akzent-fill); border-color: var(--akzent-fill); color: var(--on-akzent); }
+.btn.primary:hover { filter: brightness(1.07); }
+.btn.dark { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.btn.dark:hover { filter: brightness(1.15); }
+.btn.lg { padding: 14px 22px; font-size: 16px; border-radius: var(--r-md); }
+.btn:disabled { opacity: .4; cursor: default; transform: none; }
+.btn kbd { margin-left: 4px; }
+.icon-btn { width: 40px; height: 40px; display: inline-grid; place-items: center; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); padding: 0; }
+.icon-btn:hover { border-color: var(--mute); }
+.icon-btn:disabled { opacity: .35; cursor: default; }
+.linkbtn { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 6px 0; font-size: 14px; font-weight: 600; color: var(--mute); }
+.linkbtn:hover { color: var(--akzent-ink); }
+kbd { font-family: var(--mono); font-size: 11px; font-weight: 600; border: 1px solid var(--line); border-bottom-width: 2px; padding: 1px 6px;
+  border-radius: 5px; background: var(--surface-2); color: var(--mute); line-height: 1.5; }
+.btn.primary kbd, .btn.dark kbd { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .3); color: inherit; }
+
+/* Übersicht */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; align-items: end; }
+.hero-side { display: flex; flex-direction: column; gap: 12px; align-items: stretch; min-width: 260px; }
+.progress { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 14px; display: grid; gap: 8px; }
+.progress-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; color: var(--mute); }
+.progress-row b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.bar { height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--akzent); border-radius: inherit; }
+.progress .linkbtn { padding: 0; font-size: 13px; }
+
+.toolbar { margin: 32px 0 20px; display: grid; grid-template-columns: minmax(200px, 320px) auto; gap: 12px 16px; align-items: center;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px; }
+.search { position: relative; min-width: 0; }
+.search .ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--mute); width: 17px; height: 17px; pointer-events: none; }
+.search input { width: 100%; border: 1px solid var(--line); background: var(--bg); border-radius: var(--r-sm); padding: 9px 12px 9px 38px; font-size: 15px; }
+.search input::placeholder { color: var(--mute); }
+.search input:focus { outline: none; border-color: var(--akzent); box-shadow: 0 0 0 3px var(--akzent-soft); }
+.toolbar .chips { grid-column: 1 / -1; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 10px; }
+.chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; min-width: 0; padding: 2px; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; background: none; border: 1px solid var(--line); padding: 6px 12px; font-size: 14px; font-weight: 500; border-radius: 999px; color: var(--mute); white-space: nowrap; }
+.chip:hover { color: var(--ink); border-color: var(--mute); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.toolbar .seg { background: var(--bg); justify-self: start; }
+.toolbar .seg button { padding: 6px 12px; }
+.count-note { font-size: 14px; color: var(--mute); margin: 0 0 14px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); gap: 16px; }
+.tile { position: relative; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
+  padding: 0; display: flex; flex-direction: column; overflow: hidden; color: var(--ink);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: transparent; }
+.tile .art { height: 132px; margin: 8px 8px 0; border-radius: 8px; }
+.tile-nr { position: absolute; top: 16px; left: 16px; font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--mute);
+  background: var(--surface); padding: 2px 7px; border-radius: 6px; border: 1px solid var(--line); }
+.tile-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.tile-title { font-weight: 700; font-size: 16px; line-height: 1.25; text-wrap: balance; letter-spacing: -.01em; }
+.tile-meta { display: flex; align-items: center; gap: 8px; margin-top: auto; flex-wrap: wrap; }
+.done { position: absolute; top: 16px; right: 16px; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600;
+  color: var(--on-akzent); background: var(--akzent-fill); padding: 2px 8px 2px 6px; border-radius: 99px; }
+.done .ico { width: 13px; height: 13px; stroke-width: 3; }
+.tile.is-played .art svg { opacity: .4; }
+.tile.is-played .tile-title { color: var(--mute); }
+.empty { grid-column: 1 / -1; text-align: center; padding: 56px 16px; border: 1px dashed var(--line); border-radius: var(--r-md); color: var(--mute); }
+.empty b { display: block; color: var(--ink); font-size: 18px; margin-bottom: 4px; }
+
+.art { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; background-color: var(--surface-2);
+  background-image: radial-gradient(circle, var(--dots) 1px, transparent 1.3px); background-size: 12px 12px; }
+.art svg { position: relative; height: 80%; width: auto; aspect-ratio: 1; max-width: 100%; }
+svg .k { fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+svg .r { fill: none; stroke: var(--akzent); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+svg .w { fill: var(--surface); }
+svg .kf { fill: var(--ink); } svg .rf { fill: var(--akzent); }
+svg .mono { font-family: var(--mono); font-weight: 700; }
+svg .sans { font-family: var(--display); fill: var(--ink); }
+svg text.red { fill: var(--akzent); }
+
+.lvl { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: var(--mute);
+  border: 1px solid var(--line); border-radius: 99px; padding: 3px 9px 3px 8px; white-space: nowrap; }
+.lvl .dots { display: inline-flex; gap: 2px; align-items: flex-end; }
+.lvl .dots i { width: 4px; border-radius: 1px; background: var(--akzent); display: block; }
+.lvl .dots i:nth-child(1) { height: 6px; } .lvl .dots i:nth-child(2) { height: 9px; } .lvl .dots i:nth-child(3) { height: 12px; }
+.lvl .dots i.off { background: var(--line); }
+.fallback { display: inline-block; font-size: 12px; font-weight: 600; color: var(--akzent-ink); background: var(--akzent-soft); padding: 3px 9px; border-radius: 99px; }
+
+/* Spielansicht */
+.playbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.playbar .pos { font-size: 14px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.playbar-r { display: flex; gap: 8px; margin-left: auto; align-items: center; }
+.play { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 24px; align-items: start; }
+.stage { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); overflow: hidden; min-width: 0; }
+.stage-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+.stage-top .nr { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--akzent-ink); letter-spacing: .04em; }
+.stage-top .brand-s { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .2em; color: var(--mute); }
+.stage-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(180px, 26%, 280px); gap: 28px; padding: clamp(20px, 3vw, 40px); align-items: start; }
+.stage .art { aspect-ratio: 1; border-radius: var(--r-md); max-width: 100%; }
+.stage h2 { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 3.4vw, 50px); line-height: 1.05; letter-spacing: -.03em; margin: 0; text-wrap: balance; }
+.riddle { font-size: clamp(19px, 1.75vw, 27px); line-height: 1.5; margin: 18px 0 0; max-width: 42ch; text-wrap: pretty; }
+.riddle p { margin: 0 0 .6em; }
+.stage-foot { display: flex; align-items: center; gap: 10px; padding: 14px 22px; background: var(--surface-2); font-size: 15px; font-weight: 600; color: var(--mute); }
+.stage-foot .yn { display: inline-flex; gap: 6px; }
+.stage-foot .yn span { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); min-width: 0; display: flex; flex-direction: column; }
+.pane { padding: 18px 20px; border-bottom: 1px solid var(--line); display: grid; gap: 12px; }
+.pane:last-child { border-bottom: 0; }
+.pane-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--mute); margin: 0; }
+.stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; padding: 0; }
+.stat { min-width: 0; padding: 18px 20px; display: grid; gap: 10px; align-content: start; }
+.stat + .stat { border-left: 1px solid var(--line); }
+.stat .num { font-family: var(--mono); font-weight: 700; font-size: clamp(34px, 3vw, 44px); line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.stat .num.warn { color: var(--warn); }
+.stat .row { display: flex; gap: 6px; }
+.stat .row .btn { flex: 1; min-width: 0; padding: 8px 10px; }
+.stat .row .icon-btn { flex: none; width: 38px; height: 38px; }
+.tips { display: grid; gap: 10px; }
+.tip { background: var(--akzent-soft); border-radius: var(--r-sm); padding: 10px 14px; font-size: 16px; line-height: 1.45; }
+.tip-label { font-size: 12px; font-weight: 700; color: var(--akzent-ink); display: block; margin-bottom: 2px; }
+.tipdots { display: inline-flex; gap: 4px; }
+.tipdots i { width: 18px; height: 5px; border-radius: 99px; background: var(--line); display: block; }
+.tipdots i.on { background: var(--akzent); }
+.tipbtn { width: 100%; justify-content: space-between; }
+.reveal-pane { gap: 10px; }
+.reveal-pane .btn { width: 100%; }
+.peek { background: var(--surface-2); border: 1px dashed var(--mute); border-radius: var(--r-sm); padding: 12px 14px; font-size: 15px; }
+.peek p { margin: 0 0 .5em; } .peek p:last-child { margin: 0; }
+.peek-warn { font-size: 13px; color: var(--warn); font-weight: 600; }
+.keys { font-size: 13px; color: var(--mute); line-height: 2; }
+.keys summary { cursor: pointer; font-weight: 600; list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+.keys summary::-webkit-details-marker { display: none; }
+.keys summary:hover { color: var(--ink); }
+.keys ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: center; }
+.keys li { display: contents; }
+.keys li span:first-child { justify-self: start; }
+
+.solution { margin-top: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); overflow: hidden; }
+.sol-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+.sol-head h3 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; }
+.sol-head h3 .ico { color: var(--akzent); width: 22px; height: 22px; }
+.pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.pills span { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: var(--surface-2); color: var(--mute); font-variant-numeric: tabular-nums; }
+.pills b { color: var(--ink); }
+.sol-body { padding: clamp(20px, 3vw, 36px); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 32px; }
+.sol-text { font-size: clamp(17px, 1.45vw, 21px); line-height: 1.6; max-width: 60ch; }
+.sol-text p { margin: 0 0 .7em; }
+.side { display: grid; gap: 20px; align-content: start; }
+.merk { background: var(--akzent-soft); border-radius: var(--r-md); padding: 18px 20px; font-weight: 600; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.45; }
+.merk p { margin: 0; }
+.talk h4 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--mute); }
+.talk ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; counter-reset: q; }
+.talk li { counter-increment: q; display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: 17px; align-items: start; }
+.talk li::before { content: counter(q); width: 26px; height: 26px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center;
+  font-size: 13px; font-weight: 700; color: var(--mute); margin-top: 1px; }
+.sol-next { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; padding: 14px 22px; border-top: 1px solid var(--line); background: var(--surface-2); }
+
+/* Regeln */
+.rules { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; margin-top: 32px; align-items: start; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(20px, 2.6vw, 30px); min-width: 0; }
+.box h3 { margin: 0 0 16px; font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; position: relative; padding-bottom: 22px; }
+.steps li:last-child { padding-bottom: 0; }
+.steps li::before { content: counter(s); font-weight: 700; font-size: 16px; background: var(--akzent-fill); color: var(--on-akzent);
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; position: relative; z-index: 1; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: var(--line); }
+.steps b { display: block; font-size: 17px; margin: 8px 0 2px; }
+.steps div { color: var(--mute); }
+.steps div b { color: var(--ink); }
+.answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.answers div { background: var(--surface-2); border-radius: var(--r-sm); padding: 10px 12px; font-weight: 700; }
+.answers div span { display: block; font-weight: 400; font-size: 14px; color: var(--mute); }
+.gm { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.gm li { padding-left: 18px; position: relative; color: var(--mute); }
+.gm li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--akzent); }
+.gm b { color: var(--ink); }
+.stack { display: grid; gap: 24px; }
+
+@media (max-width: 1000px) {
+  .play, .rules, .sol-body { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-side { min-width: 0; }
+  .stage-grid { grid-template-columns: minmax(0, 1fr); }
+  .stage .art { order: -1; aspect-ratio: auto; height: 180px; }
+  .toolbar { grid-template-columns: minmax(0, 1fr); }
+  .toolbar .seg { justify-self: start; }
+  .toolbar .chips { flex-wrap: nowrap; }
+}
+@media (max-width: 560px) {
+  .top-in { flex-wrap: wrap; }
+  .brand { letter-spacing: .14em; font-size: 13px; }
+  .nav { order: 3; margin-left: 0; width: 100%; }
+  .nav button { flex: 1; }
+  .lang { margin-left: auto; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tile .art { height: 100px; }
+  .tile-title { font-size: 14px; }
+  .tile-body { padding: 10px 10px 12px; }
+  .tile .lvl { font-size: 11px; padding: 2px 7px; }
+  .stat { padding: 14px 12px; }
+  .stat .row .btn { padding: 8px 6px; gap: 4px; }
+  .pane { padding: 16px; }
+  .playbar .pos { display: none; }
+  #fs { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.reveal { animation: rise .35s ease both; }
+@keyframes rise { from { transform: translateY(6px); opacity: .5; } to { transform: none; opacity: 1; } }
+</style>
+
+<header class="top">
+  <div class="top-in">
+    <button class="brand" id="home" type="button"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9.5 10.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.4v.3"/><path d="M12 17.2v.1"/></svg></span><span>CYBER<span>STORIES</span></span></button>
+    <nav class="nav seg" aria-label="Navigation">
+      <button type="button" id="nav-cards" data-view="cards"></button>
+      <button type="button" id="nav-rules" data-view="rules"></button>
+    </nav>
+    <div class="lang seg" role="group" aria-label="Sprache / Language">
+      <button type="button" id="lang-de" data-lang="de">DE</button>
+      <button type="button" id="lang-en" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+<main id="app"></main>
+
+<script>
+const CARDS = /*DATA*/[];
+
+const T = {
+  de: {
+    navCards: "Karten", navRules: "Spielregeln",
+    eyebrowCards: n => `Spielleitung · ${n} Karten`, headCards: "Welcher Vorfall wird heute gelöst?",
+    lead: "Wähle eine Karte und lies das Rätsel vor. Die Gruppe klärt den Sicherheitsvorfall nur mit Ja-oder-Nein-Fragen auf.",
+    level: "Schwierigkeit", group: "Zielgruppe", all: "Alle",
+    levels: { leicht: "Leicht", mittel: "Mittel", schwer: "Schwer" },
+    groups: { produktion: "Produktion", buero: "Büro", einkauf: "Einkauf und Buchhaltung", vertrieb: "Vertrieb und Außendienst", fuehrung: "Führung und IT" },
+    search: "Titel suchen", random: "Zufällige Karte", resetPlayed: "Zurücksetzen",
+    progress: (p, n) => `<b>${p}</b> von ${n} gespielt`,
+    countNote: (a, b) => a === b ? `Alle ${b} Karten` : `${a} von ${b} Karten`,
+    emptyHead: "Keine passende Karte", emptyBody: "Ändere die Suche oder setze die Filter auf „Alle“.", clearFilters: "Filter zurücksetzen",
+    riddle: "Rätsel", solution: "Lösung", played: "Gespielt", allCards: "Alle Karten", cardPos: (a, b) => `Karte ${a} von ${b}`,
+    askOnly: "Nur Fragen, die man beantworten kann mit", yes: "Ja", no: "Nein",
+    cardLabel: "Rätselkarte", panelLabel: "Bedienfeld der Spielleitung",
+    questions: "Fragen", minusQ: "Eine Frage abziehen", plusQ: "Frage",
+    time: "Zeit", start: "Start", pause: "Pause", resume: "Weiter", resetTime: "Zeit zurücksetzen",
+    tips: "Tipps", tip: i => `Tipp ${i}`, showTip: i => `Tipp ${i} zeigen`, noTips: "Noch kein Tipp aufgedeckt.",
+    reveal: "Lösung aufdecken", peekOpen: "Lösung heimlich ansehen", peekClose: "Spickzettel ausblenden",
+    peekWarn: "Nur für dich. Nicht am Beamer öffnen.",
+    prev: "Vorherige Karte", next: "Nächste Karte", nextCard: "Nächste Karte", fullscreen: "Vollbild",
+    keysHead: "Tastenkürzel", keys: [["F", "Frage zählen"], ["T", "Tipp zeigen"], ["L", "Lösung aufdecken"], ["Leertaste", "Zeit starten / anhalten"], ["← →", "Karte wechseln"], ["Esc", "Zur Übersicht"]],
+    statQ: q => `<b>${q}</b> ${q === 1 ? "Frage" : "Fragen"}`, statT: t => `<b>${t}</b> ${t === 1 ? "Tipp" : "Tipps"}`, statTime: s => `Zeit <b>${s}</b>`,
+    takeaway: "Merksatz", debrief: "Zum Nachbesprechen",
+    debriefQs: ["Könnte das bei uns auch passieren?", "Woran hätte man den Vorfall früher erkennen können?", "Wen rufen wir an, wenn uns so etwas auffällt?"],
+    fallback: "Nur auf Englisch verfügbar", fallbackShort: "nur EN", difficulty: "Schwierigkeit",
+    rulesEyebrow: "So wird gespielt", rulesHead: "Spielregeln",
+    rulesLead: "Eine Runde dauert etwa 10 bis 20 Minuten. Du brauchst nur diese Seite und einen Bildschirm, den alle sehen.",
+    stepsHead: "Ablauf einer Runde",
+    steps: [
+      ["Karte wählen", "Die Spielleitung wählt eine Karte und liest Titel und Rätsel vor. Das Rätsel steht groß auf dem Bildschirm, die Lösung bleibt verdeckt."],
+      ["Fragen stellen", "Die Gruppe stellt Fragen, die sich mit Ja oder Nein beantworten lassen. Die Spielleitung zählt mit."],
+      ["Tipps geben", "Kommt die Gruppe einige Minuten nicht weiter, deckt die Spielleitung den ersten Tipp auf, später den zweiten."],
+      ["Lösen", "Gelöst ist die Karte, wenn die Gruppe den Kern nennt: was passiert ist und welcher Fehler es möglich gemacht hat."],
+      ["Auflösen und besprechen", "Lösung und Merksatz aufdecken und gemeinsam überlegen, ob das auch bei uns passieren könnte. Dieser Teil darf so lange dauern wie das Rätseln."],
+    ],
+    answersHead: "Erlaubte Antworten",
+    answers: [["Ja", ""], ["Nein", ""], ["Unwichtig", "spielt für die Lösung keine Rolle"], ["Teilweise", "halb richtig"]],
+    gmHead: "Tipps für die Spielleitung",
+    gm: [
+      "Lies die Lösung vor dem Spiel. Dafür gibt es den Spickzettel im Bedienfeld, öffne ihn aber nicht, während der Bildschirm für alle sichtbar ist.",
+      "Bewerte großzügig und sag ruhig „Teilweise“, wenn die Gruppe nah dran ist. Es geht nicht darum, wer sich mit IT auskennt.",
+      "Nach etwa zehn Minuten ohne Fortschritt beide Tipps geben und dann auflösen. Die Zeitanzeige wird ab zehn Minuten rot.",
+      "<b>Wettbewerb:</b> Mehrere Teams spielen dieselbe Karte. Gewonnen hat das Team mit den wenigsten Fragen, jeder Tipp zählt als fünf Fragen.",
+    ],
+    toCards: "Zu den Karten",
+  },
+  en: {
+    navCards: "Cards", navRules: "Rules",
+    eyebrowCards: n => `Game master · ${n} cards`, headCards: "Which incident will we solve today?",
+    lead: "Pick a card and read the riddle aloud. The group uncovers the security incident using only yes-or-no questions.",
+    level: "Difficulty", group: "Audience", all: "All",
+    levels: { leicht: "Easy", mittel: "Medium", schwer: "Hard" },
+    groups: { produktion: "Production", buero: "Office", einkauf: "Purchasing and accounting", vertrieb: "Sales and field service", fuehrung: "Management and IT" },
+    search: "Search titles", random: "Random card", resetPlayed: "Reset",
+    progress: (p, n) => `<b>${p}</b> of ${n} played`,
+    countNote: (a, b) => a === b ? `All ${b} cards` : `${a} of ${b} cards`,
+    emptyHead: "No matching card", emptyBody: "Change the search or set the filters back to “All”.", clearFilters: "Clear filters",
+    riddle: "Riddle", solution: "Solution", played: "Played", allCards: "All cards", cardPos: (a, b) => `Card ${a} of ${b}`,
+    askOnly: "Only questions that can be answered with", yes: "Yes", no: "No",
+    cardLabel: "Riddle card", panelLabel: "Game master controls",
+    questions: "Questions", minusQ: "Remove one question", plusQ: "Question",
+    time: "Time", start: "Start", pause: "Pause", resume: "Resume", resetTime: "Reset time",
+    tips: "Hints", tip: i => `Hint ${i}`, showTip: i => `Show hint ${i}`, noTips: "No hint revealed yet.",
+    reveal: "Reveal solution", peekOpen: "Peek at the solution", peekClose: "Hide cheat sheet",
+    peekWarn: "For your eyes only. Don't open this on the projector.",
+    prev: "Previous card", next: "Next card", nextCard: "Next card", fullscreen: "Fullscreen",
+    keysHead: "Keyboard shortcuts", keys: [["F", "Count a question"], ["T", "Show hint"], ["L", "Reveal solution"], ["Space", "Start / pause timer"], ["← →", "Switch card"], ["Esc", "Back to overview"]],
+    statQ: q => `<b>${q}</b> ${q === 1 ? "question" : "questions"}`, statT: t => `<b>${t}</b> ${t === 1 ? "hint" : "hints"}`, statTime: s => `time <b>${s}</b>`,
+    takeaway: "Key takeaway", debrief: "To discuss",
+    debriefQs: ["Could this happen here too?", "How could the incident have been spotted earlier?", "Who do we call if we notice something like this?"],
+    fallback: "Only available in German", fallbackShort: "DE only", difficulty: "Difficulty",
+    rulesEyebrow: "How to play", rulesHead: "Rules",
+    rulesLead: "A round takes about 10 to 20 minutes. All you need is this page and a screen everyone can see.",
+    stepsHead: "How a round works",
+    steps: [
+      ["Pick a card", "The game master picks a card and reads out the title and riddle. The riddle is shown large on screen, the solution stays hidden."],
+      ["Ask questions", "The group asks questions that can be answered with yes or no. The game master keeps count."],
+      ["Give hints", "If the group is stuck for a few minutes, the game master reveals the first hint, later the second one."],
+      ["Solve", "A card is solved when the group names the core of it: what happened and which mistake made it possible."],
+      ["Reveal and discuss", "Reveal the solution and the key takeaway, then discuss together whether this could happen here too. This part may take as long as the guessing."],
+    ],
+    answersHead: "Allowed answers",
+    answers: [["Yes", ""], ["No", ""], ["Irrelevant", "doesn't matter for the solution"], ["Partly", "half right"]],
+    gmHead: "Tips for the game master",
+    gm: [
+      "Read the solution before the game. Use the cheat sheet in the controls for that, but don't open it while the screen is visible to everyone.",
+      "Be generous and say “Partly” when the group is close. This is not about who knows the most about IT.",
+      "After about ten minutes without progress, give both hints and then reveal the solution. The timer turns red after ten minutes.",
+      "<b>Competition:</b> Several teams play the same card. The team with the fewest questions wins; each hint counts as five questions.",
+    ],
+    toCards: "Go to cards",
+  },
+};
+const STARS = { leicht: 1, mittel: 2, schwer: 3 };
+const LEVEL_KEYS = ["leicht", "mittel", "schwer"];
+const KNOWN_GROUPS = ["produktion", "buero", "einkauf", "vertrieb", "fuehrung"];
+const usedGroups = new Set(CARDS.flatMap(c => c.abteilungen));
+const GROUP_KEYS = [...KNOWN_GROUPS.filter(k => usedGroups.has(k)), ...[...usedGroups].filter(k => !KNOWN_GROUPS.includes(k)).sort()];
+
+const ICON = {
+  left: '<path d="M15 18l-6-6 6-6"/>', right: '<path d="M9 18l6-6-6-6"/>', back: '<path d="M19 12H5M11 18l-6-6 6-6"/>',
+  play: '<path d="M7 5l12 7-12 7z"/>', pause: '<path d="M8 5v14M16 5v14"/>', reset: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  check: '<path d="M5 12l5 5 9-10"/>', shuffle: '<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>', full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  key: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+};
+const ic = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("cyberstories:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("cyberstories:" + k, JSON.stringify(v)); } catch (e) {} },
+};
+
+const browserLang = (navigator.language || "de").toLowerCase().startsWith("de") ? "de" : "en";
+let S = {
+  lang: store.get("lang", browserLang), view: "cards", level: "alle", group: "alle", q: "", nr: null,
+  questions: 0, tipsShown: 0, solved: false, peek: false,
+  timer: 0, running: false, played: store.get("played", []),
+};
+if (!T[S.lang]) S.lang = "de";
+let tick = null;
+const L = () => T[S.lang];
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const md = s => s.split(/\n\s*\n/).map(p => "<p>" + esc(p.trim()).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>") + "</p>").join("");
+const svg = c => `<svg viewBox="0 0 120 120" aria-hidden="true">${c.bild}</svg>`;
+const groupLabel = k => L().groups[k] || (k.charAt(0).toUpperCase() + k.slice(1));
+const stars = lvl => `<span class="lvl" title="${L().difficulty}: ${L().levels[lvl]}"><span class="dots">${[1, 2, 3].map(i => `<i class="${i <= STARS[lvl] ? "" : "off"}"></i>`).join("")}</span>${L().levels[lvl]}</span>`;
+const pad = n => String(n).padStart(2, "0");
+const fmt = s => `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
+const card = nr => CARDS.find(c => c.nr === nr);
+// Text der Karte in der gewählten Sprache, sonst in der anderen Sprache mit Hinweis.
+const txt = c => c[S.lang] ? { ...c[S.lang], fallback: false } : { ...(c.de || c.en), fallback: true };
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+
+function filtered() {
+  const q = norm(S.q.trim());
+  return CARDS.filter(c => (S.level === "alle" || c.stufe === S.level) && (S.group === "alle" || c.abteilungen.includes(S.group))
+    && (!q || norm(txt(c).titel).includes(q) || String(c.nr) === q.replace(/^#?0*/, "")));
+}
+
+function go(view, extra = {}) {
+  Object.assign(S, { view }, extra);
+  render();
+  window.scrollTo({ top: 0 });
+}
+
+function startCard(nr) {
+  stopTimer();
+  go("play", { nr, questions: 0, tipsShown: 0, solved: false, peek: false, timer: 0, running: false });
+}
+
+function startTimer() {
+  if (S.running) return;
+  S.running = true;
+  tick = setInterval(() => { S.timer++; const n = $("#timer-num"); if (n) { n.textContent = fmt(S.timer); n.classList.toggle("warn", S.timer >= 600); } }, 1000);
+  updateTimerBtn();
+}
+function stopTimer() { S.running = false; clearInterval(tick); tick = null; updateTimerBtn(); }
+function updateTimerBtn() {
+  const b = $("#timer-toggle");
+  if (b) b.innerHTML = S.running ? `${ic("pause")}${L().pause}` : `${ic("play")}${S.timer ? L().resume : L().start}`;
+}
+
+function markPlayed(nr) {
+  if (!S.played.includes(nr)) { S.played.push(nr); store.set("played", S.played); }
+}
+
+function tilesHtml(list) {
+  const t = L();
+  if (!list.length) return `<div class="empty"><b>${t.emptyHead}</b>${t.emptyBody}<div style="margin-top:14px"><button type="button" class="btn" id="clear-filters">${t.clearFilters}</button></div></div>`;
+  return list.map(c => { const x = txt(c); const p = S.played.includes(c.nr); return `
+    <button type="button" class="tile${p ? " is-played" : ""}" data-nr="${c.nr}" id="tile-${c.nr}">
+      <span class="art">${svg(c)}</span>
+      <span class="tile-nr">#${pad(c.nr)}</span>
+      ${p ? `<span class="done">${ic("check")}${t.played}</span>` : ""}
+      <span class="tile-body">
+        <span class="tile-title">${esc(x.titel)}</span>
+        <span class="tile-meta">${stars(c.stufe)}${x.fallback ? `<span class="fallback">${t.fallbackShort}</span>` : ""}</span>
+      </span>
+    </button>`; }).join("");
+}
+
+function viewCards() {
+  const t = L(), list = filtered();
+  const chip = (key, k, label) => `<button type="button" class="chip" id="f-${key}-${k}" data-f="${key}" data-v="${k}" aria-pressed="${S[key] === k}">${esc(label)}</button>`;
+  const seg = (key, k, label) => `<button type="button" id="f-${key}-${k}" data-f="${key}" data-v="${k}" aria-pressed="${S[key] === k}">${esc(label)}</button>`;
+  const pct = CARDS.length ? Math.round(S.played.length / CARDS.length * 100) : 0;
+  return `
+    <section class="hero">
+      <div>
+        <p class="eyebrow">${t.eyebrowCards(CARDS.length)}</p>
+        <h1 class="page">${t.headCards}</h1>
+        <p class="lead">${t.lead}</p>
+      </div>
+      <div class="hero-side">
+        <button type="button" class="btn primary lg" id="random" ${list.length ? "" : "disabled"}>${ic("shuffle")}${t.random}</button>
+        <div class="progress">
+          <div class="progress-row"><span>${t.progress(S.played.length, CARDS.length)}</span>
+            ${S.played.length ? `<button type="button" class="linkbtn" id="reset-played">${ic("reset")}${t.resetPlayed}</button>` : ""}</div>
+          <div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
+        </div>
+      </div>
+    </section>
+    <div class="toolbar">
+      <label class="search">${ic("search")}<input id="search" type="search" placeholder="${t.search}" aria-label="${t.search}" value="${esc(S.q)}" autocomplete="off"></label>
+      <div class="seg" role="group" aria-label="${t.level}">${seg("level", "alle", t.all)}${LEVEL_KEYS.map(k => seg("level", k, t.levels[k])).join("")}</div>
+      <div class="chips" role="group" aria-label="${t.group}">${chip("group", "alle", t.all)}${GROUP_KEYS.map(k => chip("group", k, groupLabel(k))).join("")}</div>
+    </div>
+    <p class="count-note" id="count" aria-live="polite">${t.countNote(list.length, CARDS.length)}</p>
+    <div class="grid" id="grid">${tilesHtml(list)}</div>`;
+}
+
+function viewPlay() {
+  const t = L(), c = card(S.nr), x = txt(c);
+  const list = filtered();
+  const idx = list.findIndex(y => y.nr === c.nr);
+  const n = x.tipps.length;
+  const tips = x.tipps.slice(0, S.tipsShown).map((tp, i) => `<div class="tip reveal"><span class="tip-label">${t.tip(i + 1)}</span>${esc(tp)}</div>`).join("");
+  const nextTip = S.tipsShown < n
+    ? `<button type="button" class="btn tipbtn" id="tip"><span style="display:inline-flex;gap:8px;align-items:center">${ic("bulb")}${t.showTip(S.tipsShown + 1)}</span><kbd>T</kbd></button>` : "";
+  const hasNext = idx >= 0 && idx < list.length - 1;
+  return `
+    <div class="playbar">
+      <button type="button" class="linkbtn" id="back">${ic("back")}${t.allCards}</button>
+      <div class="playbar-r">
+        ${idx >= 0 ? `<span class="pos">${t.cardPos(idx + 1, list.length)}</span>` : ""}
+        <button type="button" class="icon-btn" id="prev" aria-label="${t.prev}" title="${t.prev} (←)" ${idx > 0 ? "" : "disabled"}>${ic("left")}</button>
+        <button type="button" class="icon-btn" id="next" aria-label="${t.next}" title="${t.next} (→)" ${hasNext ? "" : "disabled"}>${ic("right")}</button>
+        ${document.fullscreenEnabled ? `<button type="button" class="icon-btn" id="fs" aria-label="${t.fullscreen}" title="${t.fullscreen}">${ic("full")}</button>` : ""}
+      </div>
+    </div>
+    <div class="play">
+      <article class="stage" aria-label="${t.cardLabel}">
+        <div class="stage-top"><span class="nr">${t.riddle} #${pad(c.nr)}</span>${stars(c.stufe)}</div>
+        <div class="stage-grid">
+          <div>
+            ${x.fallback ? `<p class="fallback" style="margin:0 0 12px">${t.fallback}</p>` : ""}
+            <h2>${esc(x.titel)}</h2>
+            <div class="riddle">${md(x.raetsel)}</div>
+          </div>
+          <div class="art">${svg(c)}</div>
+        </div>
+        <div class="stage-foot"><span>${t.askOnly}</span><span class="yn"><span>${t.yes}</span><span>${t.no}</span></span></div>
+      </article>
+      <aside class="panel" aria-label="${t.panelLabel}">
+        <div class="pane stats">
+          <div class="stat">
+            <p class="pane-h"><span>${t.questions}</span><kbd>F</kbd></p>
+            <span class="num" id="q-num" aria-live="polite">${S.questions}</span>
+            <div class="row">
+              <button type="button" class="icon-btn" id="q-minus" aria-label="${t.minusQ}">${ic("minus")}</button>
+              <button type="button" class="btn dark" id="q-plus">${ic("plus")}${t.plusQ}</button>
+            </div>
+          </div>
+          <div class="stat">
+            <p class="pane-h"><span>${t.time}</span><kbd>${S.lang === "de" ? "Leer" : "Space"}</kbd></p>
+            <span class="num${S.timer >= 600 ? " warn" : ""}" id="timer-num">${fmt(S.timer)}</span>
+            <div class="row">
+              <button type="button" class="icon-btn" id="timer-reset" aria-label="${t.resetTime}" title="${t.resetTime}">${ic("reset")}</button>
+              <button type="button" class="btn" id="timer-toggle"></button>
+            </div>
+          </div>
+        </div>
+        <div class="pane">
+          <p class="pane-h"><span>${t.tips}</span><span class="tipdots" aria-label="${S.tipsShown} / ${n}">${x.tipps.map((_, i) => `<i class="${i < S.tipsShown ? "on" : ""}"></i>`).join("")}</span></p>
+          <div class="tips">${tips}${nextTip}</div>
+        </div>
+        <div class="pane reveal-pane">
+          ${S.solved ? `<button type="button" class="btn primary lg" id="goto-solution">${ic("check")}${t.solution}</button>`
+            : `<button type="button" class="btn primary lg" id="solve">${ic("eye")}${t.reveal}<kbd>L</kbd></button>`}
+          ${S.solved ? "" : `<button type="button" class="linkbtn" id="peek" aria-expanded="${S.peek}" style="justify-self:center">${S.peek ? t.peekClose : t.peekOpen}</button>`}
+          ${S.peek && !S.solved ? `<div class="peek"><p class="peek-warn">${t.peekWarn}</p>${md(x.loesung)}</div>` : ""}
+        </div>
+        <div class="pane">
+          <details class="keys" id="keys"${store.get("keysOpen", false) ? " open" : ""}>
+            <summary>${ic("key")}${t.keysHead}</summary>
+            <ul>${t.keys.map(([k, d]) => `<li><span>${k.split(" ").map(x => `<kbd>${x}</kbd>`).join(" ")}</span><span>${d}</span></li>`).join("")}</ul>
+          </details>
+        </div>
+      </aside>
+    </div>
+    ${S.solved ? `
+    <section class="solution reveal" id="solution" aria-label="${t.solution}">
+      <div class="sol-head">
+        <h3>${ic("check")}${t.solution}</h3>
+        <div class="pills"><span>${t.statQ(S.questions)}</span><span>${t.statT(S.tipsShown)}</span><span>${t.statTime(fmt(S.timer))}</span></div>
+      </div>
+      <div class="sol-body">
+        <div class="sol-text">${md(x.loesung)}</div>
+        <div class="side">
+          <div class="merk"><span class="tip-label">${t.takeaway}</span>${md(x.merksatz)}</div>
+          <div class="talk">
+            <h4>${t.debrief}</h4>
+            <ol>${t.debriefQs.map(q => `<li>${q}</li>`).join("")}</ol>
+          </div>
+        </div>
+      </div>
+      <div class="sol-next">
+        <button type="button" class="btn" id="back2">${t.allCards}</button>
+        ${hasNext ? `<button type="button" class="btn dark" id="next2">${t.nextCard}${ic("right")}</button>` : `<button type="button" class="btn dark" id="random">${ic("shuffle")}${t.random}</button>`}
+      </div>
+    </section>` : ""}`;
+}
+
+function viewRules() {
+  const t = L();
+  return `
+    <section>
+      <p class="eyebrow">${t.rulesEyebrow}</p>
+      <h1 class="page">${t.rulesHead}</h1>
+      <p class="lead">${t.rulesLead}</p>
+    </section>
+    <div class="rules">
+      <div class="box">
+        <h3>${t.stepsHead}</h3>
+        <ol class="steps">${t.steps.map(([h, b]) => `<li><div><b>${h}</b>${b}</div></li>`).join("")}</ol>
+      </div>
+      <div class="stack">
+        <div class="box">
+          <h3>${t.answersHead}</h3>
+          <div class="answers">${t.answers.map(([a, d]) => `<div>${a}${d ? `<span>${d}</span>` : ""}</div>`).join("")}</div>
+        </div>
+        <div class="box">
+          <h3>${t.gmHead}</h3>
+          <ul class="gm">${t.gm.map(p => `<li>${p}</li>`).join("")}</ul>
+          <button type="button" class="btn primary" id="to-cards" style="margin-top:20px">${t.toCards}${ic("right")}</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function render() {
+  const t = L();
+  document.documentElement.lang = S.lang;
+  $("#nav-cards").textContent = t.navCards;
+  $("#nav-rules").textContent = t.navRules;
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === S.lang)));
+  $("#app").innerHTML = S.view === "play" && S.nr && card(S.nr) ? viewPlay() : S.view === "rules" ? viewRules() : viewCards();
+  document.querySelectorAll(".nav button").forEach(b => b.setAttribute("aria-current", String(b.dataset.view === S.view || (S.view === "play" && b.dataset.view === "cards"))));
+  updateTimerBtn();
+}
+
+function act(id) {
+  const c = S.nr && card(S.nr);
+  const list = filtered();
+  const idx = c ? list.findIndex(x => x.nr === c.nr) : -1;
+  switch (id) {
+    case "q-plus": S.questions++; if (!S.running && !S.solved) startTimer(); $("#q-num").textContent = S.questions; return;
+    case "q-minus": S.questions = Math.max(0, S.questions - 1); $("#q-num").textContent = S.questions; return;
+    case "timer-toggle": S.running ? stopTimer() : startTimer(); return;
+    case "timer-reset": stopTimer(); S.timer = 0; $("#timer-num").textContent = fmt(0); $("#timer-num").classList.remove("warn"); updateTimerBtn(); return;
+    case "tip": if (S.tipsShown < txt(c).tipps.length) { S.tipsShown++; render(); } return;
+    case "solve": S.solved = true; S.peek = false; stopTimer(); markPlayed(c.nr); render(); setTimeout(() => $("#solution")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50); return;
+    case "goto-solution": $("#solution")?.scrollIntoView({ behavior: "smooth", block: "start" }); return;
+    case "peek": S.peek = !S.peek; render(); return;
+    case "prev": if (idx > 0) startCard(list[idx - 1].nr); return;
+    case "next": case "next2": if (idx >= 0 && idx < list.length - 1) startCard(list[idx + 1].nr); return;
+    case "fs": try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} return;
+    case "back": case "back2": case "home": case "to-cards": stopTimer(); go("cards"); return;
+    case "clear-filters": S.level = "alle"; S.group = "alle"; S.q = ""; store.set("filters", { level: S.level, group: S.group }); render(); return;
+    case "random": {
+      const fresh = list.filter(x => !S.played.includes(x.nr));
+      const pool = fresh.length ? fresh : list;
+      if (pool.length) startCard(pool[Math.floor(Math.random() * pool.length)].nr);
+      return;
+    }
+    case "reset-played": S.played = []; store.set("played", []); render(); return;
+  }
+}
+
+document.addEventListener("click", e => {
+  const lg = e.target.closest(".lang button");
+  if (lg) { S.lang = lg.dataset.lang; store.set("lang", S.lang); render(); return; }
+  const nav = e.target.closest(".nav button");
+  if (nav) { stopTimer(); go(nav.dataset.view); return; }
+  const f = e.target.closest("[data-f]");
+  if (f) { S[f.dataset.f] = f.dataset.v; store.set("filters", { level: S.level, group: S.group }); render(); return; }
+  const tl = e.target.closest(".tile");
+  if (tl) { startCard(+tl.dataset.nr); return; }
+  const b = e.target.closest("button[id]");
+  if (b) act(b.id);
+});
+
+document.addEventListener("input", e => {
+  if (e.target.id !== "search") return;
+  S.q = e.target.value;
+  const list = filtered();
+  $("#grid").innerHTML = tilesHtml(list);
+  $("#count").textContent = L().countNote(list.length, CARDS.length);
+  $("#random").disabled = !list.length;
+});
+document.addEventListener("toggle", e => { if (e.target.id === "keys") store.set("keysOpen", e.target.open); }, true);
+
+document.addEventListener("keydown", e => {
+  if (S.view !== "play" || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.target.closest("input, textarea")) return;
+  const k = e.key.toLowerCase();
+  const map = { f: "q-plus", "+": "q-plus", "-": "q-minus", t: "tip", l: "solve", arrowleft: "prev", arrowright: "next", escape: "back" };
+  if (e.key === " ") { e.preventDefault(); act("timer-toggle"); return; }
+  if (map[k]) { if (k === "l" && S.solved) return; e.preventDefault(); act(map[k]); }
+});
+
+function start(data) {
+  const f = store.get("filters", null);
+  if (f) {
+    S.level = f.level === "alle" || LEVEL_KEYS.includes(f.level) ? f.level : "alle";
+    S.group = f.group === "alle" || GROUP_KEYS.includes(f.group) ? f.group : "alle";
+  }
+  if (data && data.view) { Object.assign(S, data, { q: data.q || "", running: false, played: store.get("played", []) }); }
+  render();
+  if (data && data.wasRunning) startTimer();
+}
+window.claude?.hot?.snapshot?.(() => ({ lang: S.lang, view: S.view, level: S.level, group: S.group, q: S.q, nr: S.nr, questions: S.questions,
+  tipsShown: S.tipsShown, solved: S.solved, peek: S.peek, timer: S.timer, wasRunning: S.running }));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>

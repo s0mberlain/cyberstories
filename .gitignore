@@ -1,0 +1,17 @@
+# Zwischendateien von werkzeug/bauen.py
+werkzeug/.artefakt.html
+werkzeug/.druck_*.html
+
+# Python und Node
+__pycache__/
+*.pyc
+node_modules/
+package-lock.json
+
+# System
+.DS_Store
+Thumbs.db
+
+# Lokale Sicherungen und Werkzeug-Zustand (nicht veröffentlichen)
+.sicherung/
+.impeccable/
