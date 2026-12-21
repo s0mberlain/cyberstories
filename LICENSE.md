@@ -26,20 +26,20 @@ of a paid offering, is not.
 
 Dazu gehören / This covers:
 
-- `geschichten/` (Texte und Bilder / texts and images)
+- `stories/` (Texte und Bilder / texts and images)
 - `docs/` (Spielregeln, Anleitung, Screenshots / rules, guide, screenshots)
-- die Inhalte in `ausgabe/` (Druck-PDFs sowie die Texte und Bilder in Webapp und Startseite) /
-  the content in `ausgabe/` (print PDFs and the texts and images in the web app and start page)
+- die Inhalte in `dist/` (Druck-PDFs sowie die Texte und Bilder in Webapp und Startseite) /
+  the content in `dist/` (print PDFs and the texts and images in the web app and start page)
 
 ## Code: MIT
 
 Copyright (c) 2026 Cyberstories contributors
 
-Für das Build-Skript, die Vorlagen und den Programmcode (`werkzeug/`, `package.json` sowie
-HTML, CSS und JavaScript der Webapp und der Startseite in `ausgabe/`) gilt die MIT-Lizenz:
+Für das Build-Skript, die Vorlagen und den Programmcode (`tools/`, `package.json` sowie
+HTML, CSS und JavaScript der Webapp und der Startseite in `dist/`) gilt die MIT-Lizenz:
 
-The build script, the templates and the program code (`werkzeug/`, `package.json`, and the HTML,
-CSS and JavaScript of the web app and start page in `ausgabe/`) are licensed under the MIT License:
+The build script, the templates and the program code (`tools/`, `package.json`, and the HTML,
+CSS and JavaScript of the web app and start page in `dist/`) are licensed under the MIT License:
 
 ```
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -63,10 +63,10 @@ SOFTWARE.
 
 ## Schriften / Fonts: SIL OFL 1.1
 
-Inter und JetBrains Mono in `werkzeug/schriften/` (und eingebettet in die Dateien in `ausgabe/`)
+Inter und JetBrains Mono in `tools/fonts/` (und eingebettet in die Dateien in `dist/`)
 stehen unter der SIL Open Font License 1.1. Die Lizenztexte liegen daneben:
-[`LICENSE-Inter.txt`](werkzeug/schriften/LICENSE-Inter.txt),
-[`LICENSE-JetBrainsMono.txt`](werkzeug/schriften/LICENSE-JetBrainsMono.txt).
+[`LICENSE-Inter.txt`](tools/fonts/LICENSE-Inter.txt),
+[`LICENSE-JetBrainsMono.txt`](tools/fonts/LICENSE-JetBrainsMono.txt).
 
-Inter and JetBrains Mono in `werkzeug/schriften/` (also embedded in the files in `ausgabe/`)
+Inter and JetBrains Mono in `tools/fonts/` (also embedded in the files in `dist/`)
 are licensed under the SIL Open Font License 1.1; see the license files next to them.

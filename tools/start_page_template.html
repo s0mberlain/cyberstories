@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cyberstories</title>
+<meta name="description" content="Rätselkartenspiel für Security Awareness: {{ANZAHL}} Karten auf Deutsch und Englisch, als Webapp für die Spielleitung und zum Drucken.">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0f15" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e1621'/%3E%3Cpath d='M16 6.5l7.5 3.2v5.4c0 4.8-3.2 8.8-7.5 10.6-4.3-1.8-7.5-5.8-7.5-10.6V9.7z' fill='none' stroke='%232fa4de' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/*SCHRIFTEN*/
+/* Startseite des Server-Pakets. Wird von tools/build.py erzeugt, nicht dist/index.html von Hand ändern.
+   Layout: Kopfleiste, Hero mit Überschrift links und aufgefächertem Stapel echter Kartenvorderseiten rechts,
+   Faktenleiste, drei Spielschritte, Downloads. Hell und dunkel, Akzent Cyber-Blau, Tokens wie in app_template.html. */
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --surface-2: #eef2f6;
+  --ink: #0e1621;
+  --mute: #5a6673;
+  --line: #dce2e9;
+  --akzent: #0085c7;
+  --akzent-ink: #006da3;
+  --akzent-fill: #006da3;
+  --akzent-soft: #e2f1f9;
+  --on-akzent: #ffffff;
+  --warn: #c8362b;
+  --header-bg: rgba(255, 255, 255, .86);
+  --dots: rgba(14, 22, 33, .13);
+  --shadow: 0 1px 2px rgba(14, 22, 33, .05), 0 10px 30px -12px rgba(14, 22, 33, .14);
+  --shadow-lift: 0 2px 4px rgba(14, 22, 33, .06), 0 18px 40px -16px rgba(14, 22, 33, .25);
+  --display: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  --r-lg: 18px; --r-md: 12px; --r-sm: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0f15; --surface: #121a23; --surface-2: #19232e; --ink: #e7edf3; --mute: #97a4b1; --line: #253241;
+    --akzent: #2fa4de; --akzent-ink: #62bdea; --akzent-fill: #2fa4de; --akzent-soft: #0f2a3b; --on-akzent: #04131c; --warn: #ff6f61;
+    --header-bg: rgba(10, 15, 21, .82); --dots: rgba(231, 237, 243, .10);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px -12px rgba(0, 0, 0, .6);
+    --shadow-lift: 0 2px 4px rgba(0, 0, 0, .35), 0 18px 40px -16px rgba(0, 0, 0, .7);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a0f15; --surface: #121a23; --surface-2: #19232e; --ink: #e7edf3; --mute: #97a4b1; --line: #253241;
+  --akzent: #2fa4de; --akzent-ink: #62bdea; --akzent-fill: #2fa4de; --akzent-soft: #0f2a3b; --on-akzent: #04131c; --warn: #ff6f61;
+  --header-bg: rgba(10, 15, 21, .82); --dots: rgba(231, 237, 243, .10);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px -12px rgba(0, 0, 0, .6);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, .35), 0 18px 40px -16px rgba(0, 0, 0, .7);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--akzent-soft); color: var(--ink); }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--akzent-ink); text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; border-radius: 6px; }
+.ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Kopfleiste */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--header-bg); }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--header-bg);
+  backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 12px 20px; padding-block: 10px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-weight: 700; letter-spacing: .2em; font-size: 14px; color: var(--ink); text-decoration: none; }
+.brand b { color: var(--akzent-ink); font-weight: 700; }
+.brand-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--ink); display: grid; place-items: center; }
+.brand-mark svg { width: 16px; height: 16px; fill: none; stroke: var(--akzent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.top nav { margin-left: auto; display: flex; gap: 18px; align-items: center; }
+.top nav a { color: var(--mute); text-decoration: none; font-size: 14px; font-weight: 500; }
+.top nav a:hover { color: var(--ink); }
+.seg { display: inline-flex; padding: 3px; gap: 2px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; }
+.seg button { border: 0; background: none; color: var(--mute); border-radius: 999px; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; padding: 6px 11px; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(14, 22, 33, .14); }
+@media (max-width: 640px) { .top nav a { display: none; } }
+/* Touch: Ziele mindestens 44 px */
+@media (pointer: coarse) {
+  .brand { min-height: 44px; }
+  .seg button { min-width: 44px; min-height: 40px; }
+  .top nav a { padding-block: 12px; }
+}
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); background: var(--surface);
+  padding: 14px 22px; font-weight: 600; font-size: 16px; border-radius: var(--r-md); color: var(--ink); line-height: 1.2; text-decoration: none;
+  transition: border-color .15s, filter .15s, transform .1s; }
+.btn:hover { border-color: var(--mute); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--akzent-fill); border-color: var(--akzent-fill); color: var(--on-akzent); }
+.btn.primary:hover { filter: brightness(1.08); }
+
+/* Hero */
+.hero { overflow-x: clip; padding-block: clamp(40px, 7vw, 88px) clamp(40px, 6vw, 72px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; align-items: center; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(38px, 5.6vw, 68px); letter-spacing: -.035em; line-height: 1.02; margin: 0; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--akzent); }
+.lead { font-size: clamp(17px, 1.5vw, 20px); color: var(--mute); max-width: 52ch; margin: 22px 0 0; text-wrap: pretty; }
+.lead strong { color: var(--ink); font-weight: 600; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.yn { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 26px; align-items: center; font-size: 14px; color: var(--mute); }
+.yn .a { font-family: var(--mono); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); }
+.yn .n { margin-left: 4px; }
+
+/* Kartenstapel (sieht aus wie die gedruckte Vorderseite, 95 x 138 mm) */
+.stack { position: relative; width: min(100%, 340px); aspect-ratio: 95 / 138; margin: 0 auto; }
+.card { position: absolute; inset: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-lift);
+  display: flex; flex-direction: column; overflow: hidden; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.card.c3 { transform: rotate(9deg) translate(16%, 2%); }
+.card.c2 { transform: rotate(-7deg) translate(-14%, 3%); }
+.stack:hover .card.c3 { transform: rotate(13deg) translate(26%, 1%); }
+.stack:hover .card.c2 { transform: rotate(-11deg) translate(-24%, 2%); }
+.card-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line);
+  font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .18em; color: var(--mute); }
+.card-top .nr { color: var(--akzent-ink); letter-spacing: .04em; font-size: 12px; }
+.card .art { margin: 14px 14px 0; aspect-ratio: 1.45; border-radius: 10px; flex: none; }
+.card-body { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; }
+.card .ct { margin: 0; font-size: clamp(18px, 2vw, 22px); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; text-wrap: balance; }
+.card p { margin: 0; font-size: 14px; line-height: 1.5; text-wrap: pretty; }
+.card .lvl { margin-top: auto; }
+
+.art { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; background-color: var(--surface-2);
+  background-image: radial-gradient(circle, var(--dots) 1px, transparent 1.3px); background-size: 12px 12px; }
+.art svg { height: 84%; width: auto; aspect-ratio: 1; max-width: 100%; }
+svg .k { fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+svg .r { fill: none; stroke: var(--akzent); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+svg .w { fill: var(--surface); }
+svg .kf { fill: var(--ink); } svg .rf { fill: var(--akzent); }
+svg .mono { font-family: var(--mono); font-weight: 700; }
+svg .sans { font-family: var(--display); fill: var(--ink); }
+svg text.red { fill: var(--akzent); }
+
+.lvl { display: inline-flex; align-self: flex-start; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: var(--mute);
+  border: 1px solid var(--line); border-radius: 99px; padding: 3px 9px 3px 8px; white-space: nowrap; }
+.lvl .dots { display: inline-flex; gap: 2px; align-items: flex-end; }
+.lvl .dots i { width: 4px; border-radius: 1px; background: var(--akzent); display: block; }
+.lvl .dots i:nth-child(1) { height: 6px; } .lvl .dots i:nth-child(2) { height: 9px; } .lvl .dots i:nth-child(3) { height: 12px; }
+.lvl .dots i.off { background: var(--line); }
+
+/* Fakten */
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.fact { padding: 20px 22px; display: grid; gap: 4px; min-width: 0; }
+.fact + .fact { border-left: 1px solid var(--line); }
+.fact b { font-family: var(--mono); font-size: clamp(26px, 2.6vw, 34px); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.fact span { color: var(--mute); font-size: 14px; }
+
+/* Abschnitte */
+section.block { padding-block: clamp(56px, 8vw, 96px) 0; }
+h2 { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -.03em; line-height: 1.08; margin: 0; text-wrap: balance; }
+.sub { color: var(--mute); max-width: 60ch; margin: 12px 0 0; font-size: 17px; text-wrap: pretty; }
+
+.steps { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
+.steps li { counter-increment: s; padding: 22px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--line); min-width: 0; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--ink); color: var(--surface);
+  font-family: var(--mono); font-weight: 700; font-size: 14px; margin-bottom: 14px; }
+.steps h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: -.01em; }
+.steps p { margin: 0; color: var(--mute); font-size: 15px; text-wrap: pretty; }
+.note { margin: 20px 0 0; padding: 16px 20px; border-radius: var(--r-md); background: var(--akzent-soft); color: var(--ink); font-size: 15px; max-width: 760px; }
+.note b { color: var(--akzent-ink); }
+
+/* Spielen und drucken */
+.get { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.play-card { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(24px, 3vw, 36px);
+  display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.play-card .tag { align-self: flex-start; font-size: 13px; font-weight: 600; color: var(--akzent-ink); background: var(--akzent-soft); padding: 4px 10px; border-radius: 999px; }
+.play-card h3 { margin: 0; font-size: clamp(22px, 2.4vw, 28px); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; text-wrap: balance; }
+.play-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15px; color: var(--mute); }
+.play-card li { display: flex; gap: 10px; align-items: baseline; text-wrap: pretty; }
+.play-card li::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: var(--akzent); flex: none; transform: translateY(-2px); }
+.keys { margin: 0; font-size: 14px; color: var(--mute); line-height: 2; }
+.keys kbd { font-family: var(--mono); font-size: 11px; font-weight: 600; border: 1px solid var(--line); border-bottom-width: 2px; padding: 1px 6px;
+  border-radius: 5px; background: var(--surface-2); color: var(--ink); }
+.play-card .btn { align-self: flex-start; margin-top: auto; }
+.files { display: grid; gap: 12px; align-content: start; }
+.files h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
+.file { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-md); padding: 16px 16px 16px 18px; color: var(--ink); text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.file:hover { border-color: var(--akzent); box-shadow: var(--shadow); }
+.file .badge { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 8px 0; width: 46px; text-align: center; border-radius: 8px;
+  background: var(--akzent-soft); color: var(--akzent-ink); }
+.file .t { font-weight: 700; font-size: 16px; display: block; }
+.file .m { color: var(--mute); font-size: 13px; display: block; }
+.file .dl { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; border: 1px solid var(--line); color: var(--ink); }
+.file:hover .dl { background: var(--akzent-fill); border-color: var(--akzent-fill); color: var(--on-akzent); }
+.print-hint { font-size: 14px; color: var(--mute); margin: 0; }
+.status { min-height: 1.5em; margin: 2px 0 0; font-size: 14px; color: var(--mute); }
+.status.err { color: var(--warn); font-weight: 600; }
+
+footer { margin-top: clamp(56px, 8vw, 96px); border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 24px 36px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; color: var(--mute); font-size: 14px; }
+footer .wahr { max-width: 62ch; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .stack { width: min(72%, 300px); }
+  .get { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact:nth-child(3) { border-left: 0; }
+  .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+}
+/* Schmale Handys: Bild der vorderen Karte flacher, damit Rätsel und Stufe in die Kartenproportion passen */
+@media (max-width: 520px) {
+  .hero { padding-bottom: 64px; }
+  .stack { width: min(72%, 300px); }
+  .card.c3, .stack:hover .card.c3 { transform: rotate(7deg) translate(10%, 2%); }
+  .card.c2, .stack:hover .card.c2 { transform: rotate(-6deg) translate(-9%, 3%); }
+  .card-top { padding: 10px 12px; }
+  .card .art { margin: 10px 10px 0; aspect-ratio: 1.9; }
+  .card-body { padding: 12px 14px 14px; gap: 6px; }
+  .card .ct { font-size: 18px; }
+  .card p { font-size: 13px; line-height: 1.45; }
+}
+@media (prefers-reduced-motion: reduce) { .card, .btn, .file { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Cyberstories"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9.5 10.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.4v.3"/><path d="M12 17.2v.1"/></svg></span><span>CYBER<b>STORIES</b></span></a>
+    <nav>
+      <a href="#so-gehts" data-i18n="navHow">So wird gespielt</a>
+      <a href="#spielen" data-i18n="navGet">Spielen &amp; Drucken</a>
+      <div class="seg" role="group" aria-label="Sprache / Language">
+        <button type="button" data-lang="de" aria-pressed="true">DE</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <h1 data-i18n-html="h1">Ein Sicherheitsvorfall. Ein seltsames Ende. <em>Was ist passiert?</em></h1>
+      <p class="lead" data-i18n-html="lead"><strong>Cyberstories</strong> ist ein Rätselkartenspiel für Security Awareness. Jede Karte erzählt nur den Schluss einer Geschichte aus dem Arbeitsalltag. Die Spielleitung kennt die Lösung, die Gruppe darf nur Ja-Nein-Fragen stellen. Stück für Stück kommt heraus, welcher Fehler den Vorfall möglich gemacht hat.</p>
+      <div class="cta">
+        <a class="btn primary" href="Cyberstories_Game.html">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span data-i18n="ctaPlay">Webspiel öffnen</span></a>
+        <a class="btn" href="#spielen">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/></svg><span data-i18n="ctaPrint">Karten zum Drucken</span></a>
+      </div>
+      <div class="yn"><span class="a" data-i18n="ansYes">Ja</span><span class="a" data-i18n="ansNo">Nein</span><span class="a" data-i18n="ansIrr">Unwichtig</span><span class="a" data-i18n="ansPart">Teilweise</span><span class="n" data-i18n="ansNote">Mehr sagt die Spielleitung nicht.</span></div>
+    </div>
+
+    <div class="stack" role="group" aria-label="Beispielkarte" data-i18n-label="stackLabel">
+{{STAPEL}}
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact"><b>{{ANZAHL}}</b><span data-i18n="f1">Karten aus Büro, Werk und Außendienst</span></div>
+      <div class="fact"><b>3–12</b><span data-i18n="f2">Personen plus eine Spielleitung</span></div>
+      <div class="fact"><b>5–15</b><span data-i18n="f3">Minuten pro Karte</span></div>
+      <div class="fact"><b>DE/EN</b><span data-i18n="f4">Alle Karten in beiden Sprachen</span></div>
+    </div>
+  </div>
+
+  <section class="block" id="so-gehts">
+    <div class="wrap">
+      <h2 data-i18n="howH">So wird gespielt</h2>
+      <p class="sub" data-i18n="howSub">Kein IT-Wissen nötig. Die Geschichten handeln von Phishing und falschen Rechnungen genauso wie von Fernwartung, Werksausweisen und Steuerungen in der Produktion.</p>
+      <ol class="steps">
+        <li><h3 data-i18n="s1h">Rätsel vorlesen</h3><p data-i18n="s1p">Die Spielleitung liest Titel und Rätsel vor. Nur sie kennt die Rückseite mit Tipps und Lösung.</p></li>
+        <li><h3 data-i18n="s2h">Ja-Nein-Fragen stellen</h3><p data-i18n="s2p">Die Gruppe fragt sich an die Lösung heran. Wer nicht weiterkommt, bekommt nacheinander zwei Tipps.</p></li>
+        <li><h3 data-i18n="s3h">Auflösen und besprechen</h3><p data-i18n="s3p">Lösung und Merksatz vorlesen, dann gemeinsam überlegen: Könnte das bei uns auch passieren?</p></li>
+      </ol>
+      <p class="note" data-i18n-html="note"><b>Tipp:</b> Mit einer leichten Karte anfangen. Die Nachbesprechung ist der wichtigste Teil und darf so lange dauern wie das Rätseln.</p>
+    </div>
+  </section>
+
+  <section class="block" id="spielen">
+    <div class="wrap">
+      <h2 data-i18n="getH">Spielen und drucken</h2>
+      <p class="sub" data-i18n="getSub">Am Beamer mit der Webapp oder am Tisch mit gedruckten Karten. Beides enthält dieselben {{ANZAHL}} Geschichten.</p>
+      <div class="get">
+        <div class="play-card">
+          <span class="tag" data-i18n="webTag">Webapp für die Spielleitung</span>
+          <h3 data-i18n="webH">Rätsel groß zeigen, Fragen zählen, Lösung per Klick aufdecken</h3>
+          <ul>
+            <li data-i18n="w1">Karten nach Schwierigkeit und Abteilung filtern</li>
+            <li data-i18n="w2">Fragezähler, Timer und zwei gestufte Tipps</li>
+            <li data-i18n="w3">Deutsch und Englisch, hell und dunkel</li>
+            <li data-i18n="w4">Spickzettel für die Spielleitung, nur öffnen, solange der Bildschirm nicht für alle sichtbar ist</li>
+          </ul>
+          <p class="keys" data-i18n-html="keys">Tastatur im Spiel: <kbd>F</kbd> Frage zählen · <kbd>T</kbd> Tipp · <kbd>L</kbd> Lösung · <kbd>Leertaste</kbd> Timer · <kbd>←</kbd> <kbd>→</kbd> Karte wechseln</p>
+          <a class="btn primary" href="Cyberstories_Game.html">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span data-i18n="ctaPlay">Webspiel öffnen</span></a>
+        </div>
+        <div class="files">
+          <h3 data-i18n="dlH">Herunterladen</h3>
+          <p class="print-hint" data-i18n="printHint">Druck-PDFs: beidseitig drucken, Wenden an der langen Kante, in Originalgröße. Eine Karte ist 95 × 138 mm groß.</p>
+          <a class="file" href="Cyberstories_Cards_DE.pdf" download>
+            <span class="badge">PDF</span>
+            <span><span class="t" data-i18n="pdfDe">Karten auf Deutsch</span><span class="m" data-i18n="pdfDeM">Cyberstories_Cards_DE.pdf · {{MB_DE:de}}</span></span>
+            <span class="dl"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg></span>
+          </a>
+          <a class="file" href="Cyberstories_Cards_EN.pdf" download>
+            <span class="badge">PDF</span>
+            <span><span class="t" data-i18n="pdfEn">Karten auf Englisch</span><span class="m" data-i18n="pdfEnM">Cyberstories_Cards_EN.pdf · {{MB_EN:de}}</span></span>
+            <span class="dl"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg></span>
+          </a>
+          <a class="file" href="Cyberstories_Game.html" download>
+            <span class="badge">HTML</span>
+            <span><span class="t" data-i18n="offH">Webapp für Laptops ohne Netz</span><span class="m" data-i18n="offM">Eine Datei, per Doppelklick im Browser öffnen · {{MB_SPIEL:de}}</span></span>
+            <span class="dl"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg></span>
+          </a>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-i18n="foot1">Cyberstories · Security Awareness für alle Mitarbeitenden</span>
+    <span class="wahr" data-i18n="foot2">{{WAHR:de}}</span>
+  </div>
+</footer>
+
+<script>
+const T = {
+  en: {
+    navHow: "How to play", navGet: "Play & print",
+    h1: "A security incident. A strange ending. <em>What happened?</em>",
+    lead: "<strong>Cyberstories</strong> is a riddle card game for security awareness. Each card tells only the ending of a story from everyday work. The game master knows the solution, and the group may only ask yes-or-no questions. Bit by bit, it comes out which mistake made the incident possible.",
+    ctaPlay: "Open the web game", ctaPrint: "Cards to print",
+    ansYes: "Yes", ansNo: "No", ansIrr: "Irrelevant", ansPart: "Partly", ansNote: "That is all the game master will say.",
+    stackLabel: "Sample card", nr: "No.",
+    f1: "cards from office, plant and field service", f2: "people plus a game master", f3: "minutes per card", f4: "every card in both languages",
+    howH: "How to play",
+    howSub: "No IT knowledge needed. The stories cover phishing and fake invoices just as much as remote maintenance, factory badges and production controls.",
+    s1h: "Read the riddle", s1p: "The game master reads the title and the riddle aloud. Only they know the back with the hints and the solution.",
+    s2h: "Ask yes-or-no questions", s2p: "The group asks its way towards the solution. If it gets stuck, it gets two hints, one after the other.",
+    s3h: "Reveal and discuss", s3p: "Read out the solution and the key takeaway, then talk it through: could this happen here too?",
+    note: "<b>Tip:</b> Start with an easy card. The discussion afterwards is the most important part and may take as long as the guessing.",
+    getH: "Play and print", getSub: "On a projector with the web app, or at the table with printed cards. Both contain the same {{ANZAHL}} stories.",
+    webTag: "Web app for the game master", webH: "Show the riddle large, count questions, reveal the solution with a click",
+    w1: "Filter cards by difficulty and department", w2: "Question counter, timer and two graded hints", w3: "German and English, light and dark",
+    w4: "Cheat sheet for the game master: only open it while the screen is not visible to everyone",
+    keys: "Keyboard in the game: <kbd>F</kbd> count question · <kbd>T</kbd> hint · <kbd>L</kbd> solution · <kbd>Space</kbd> timer · <kbd>←</kbd> <kbd>→</kbd> change card",
+    dlH: "Download",
+    printHint: "Print PDFs: print double-sided, flip on the long edge, at actual size. One card is 95 × 138 mm.",
+    pdfDe: "Cards in German", pdfDeM: "Cyberstories_Cards_DE.pdf · {{MB_DE:en}}",
+    pdfEn: "Cards in English", pdfEnM: "Cyberstories_Cards_EN.pdf · {{MB_EN:en}}",
+    offH: "Web app for laptops without network", offM: "One file, open it in the browser with a double-click · {{MB_SPIEL:en}}",
+    foot1: "Cyberstories · Security awareness for every employee", foot2: "{{WAHR:en}}",
+    loading: "Checking the file …", saved: "Download started: {file}",
+    fail: "{file} was not found. All four files must be in the same folder as this page."
+  },
+  de: { stackLabel: "Beispielkarte", nr: "Nr.",
+    loading: "Datei wird geprüft …", saved: "Download gestartet: {file}",
+    fail: "{file} wurde nicht gefunden. Alle vier Dateien müssen im selben Ordner liegen wie diese Seite." }
+};
+Object.assign(T.en, {{KARTEN_EN}});
+document.querySelectorAll("[data-i18n]").forEach(el => { T.de[el.dataset.i18n] ??= el.textContent; });
+document.querySelectorAll("[data-i18n-html]").forEach(el => { T.de[el.dataset.i18nHtml] ??= el.innerHTML; });
+
+const status = document.getElementById("status");
+function say(key, file, err) {
+  status.textContent = (T[lang][key] || "").replace("{file}", file || "");
+  status.classList.toggle("err", !!err);
+}
+
+let lang = "de";
+try { lang = localStorage.getItem("cs-lang") || ((navigator.language || "de").toLowerCase().startsWith("en") ? "en" : "de"); } catch (e) {}
+function setLang(l) {
+  lang = l === "en" ? "en" : "de";
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = T[lang][el.dataset.i18n]; });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = T[lang][el.dataset.i18nHtml]; });
+  document.querySelectorAll("[data-i18n-label]").forEach(el => el.setAttribute("aria-label", T[lang][el.dataset.i18nLabel]));
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  say("");
+  try { localStorage.setItem("cs-lang", lang); } catch (e) {}
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+setLang(lang);
+
+/* Downloads sind normale Links und funktionieren auch ohne JavaScript.
+   Auf einem Webserver prüft die Seite vorher, ob die Datei da ist, und meldet das Ergebnis. */
+document.querySelectorAll("a.file").forEach(a => a.addEventListener("click", async e => {
+  const file = a.getAttribute("href");
+  if (location.protocol === "file:") { say("saved", file); return; }
+  e.preventDefault();
+  say("loading", file);
+  let ok = true;
+  try {
+    const r = await fetch(a.href, { method: "HEAD", cache: "no-store" });
+    ok = r.ok || r.status === 405 || r.status === 501;  // Server ohne HEAD-Unterstützung: trotzdem versuchen
+  } catch (err) { ok = false; }
+  if (!ok) { say("fail", file, true); return; }
+  const t = document.createElement("a");
+  t.href = a.href; t.download = file;
+  document.body.appendChild(t); t.click(); t.remove();
+  say("saved", file);
+}));
+</script>
+</body>
+</html>

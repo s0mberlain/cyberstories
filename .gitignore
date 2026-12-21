@@ -1,6 +1,6 @@
-# Zwischendateien von werkzeug/bauen.py
-werkzeug/.artefakt.html
-werkzeug/.druck_*.html
+# Zwischendateien von tools/build.py
+tools/.artifact.html
+tools/.print_*.html
 
 # Python und Node
 __pycache__/

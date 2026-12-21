@@ -5,8 +5,8 @@
   "description": "Rätselkartenspiel für Cyber Security Awareness (Deutsch und Englisch)",
   "license": "SEE LICENSE IN LICENSE.md",
   "scripts": {
-    "bauen": "python3 werkzeug/bauen.py",
-    "pruefen": "python3 werkzeug/bauen.py --pruefen"
+    "bauen": "python3 tools/build.py",
+    "pruefen": "python3 tools/build.py --pruefen"
   },
   "devDependencies": {
     "playwright": "1.48.2"
