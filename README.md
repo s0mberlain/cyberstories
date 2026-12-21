@@ -2,8 +2,6 @@
 
 **A riddle card game for cyber security awareness, in German and English.**
 
-[Deutsche Fassung](README.de.md)
-
 Cyberstories works like the well-known Black Stories: each card describes the strange outcome of a security incident. The game master knows the solution; the group may only ask questions that can be answered with yes or no. Step by step, they work out what happened and which mistake made it possible. The debrief afterwards asks the real question: could this happen here too?
 
 The game is meant for every employee in a company, with or without an IT background. Most stories take place in an engineering and manufacturing company, but they carry over to any industry.
