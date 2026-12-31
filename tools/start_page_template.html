@@ -195,7 +195,11 @@ footer .wrap { padding-block: 24px 36px; display: flex; flex-wrap: wrap; gap: 8p
 footer .wahr { max-width: 62ch; }
 
 /* Impressum und Datenschutz (nur in site/, siehe imprint.example.json und privacy.example.json in tools/) */
-#impressum, #datenschutz { scroll-margin-top: 40px; }
+/* Nur über ihren Link sichtbar; dann ist der Rest der Startseite ausgeblendet. */
+.legal { scroll-margin-top: 80px; }
+.legal:not(:target) { display: none; }
+main:has(> .legal:target) > :not(:target) { display: none; }
+.legal .back { margin: 32px 0 0; }
 .imprint { margin-top: 24px; display: grid; gap: 16px; }
 .imprint p { margin: 0; overflow-wrap: anywhere; }
 .privacy { max-width: 70ch; gap: 10px; }

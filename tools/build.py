@@ -216,6 +216,7 @@ IMPRINT_TEXTS = {
 PRIVACY_REQUIRED = ("hoster", "server_location_de", "server_location_en", "ip_logging", "authority")
 PRIVACY_FIELDS = PRIVACY_REQUIRED + ("log_days",)
 PRIVACY_TITLE = {"de": "Datenschutz", "en": "Privacy"}
+LEGAL_BACK = {"de": "← Zur Startseite", "en": "← Back to the start page"}
 
 
 def game_legal_links(privacy):
@@ -333,12 +334,13 @@ def privacy_html(privacy, imprint):
     """Abschnitt, Link für die Fußzeile und englische Texte für die Datenschutzerklärung."""
     section = f"""
 
-  <section class="block" id="datenschutz">
+  <section class="block legal" id="datenschutz">
     <div class="wrap">
       <h2 data-i18n="privH">{PRIVACY_TITLE["de"]}</h2>
       <div class="imprint privacy" data-i18n-html="privBody">
 {privacy_body(privacy, imprint, "de")}
       </div>
+      <p class="back"><a href="#top" data-i18n="legalBack">{LEGAL_BACK["de"]}</a></p>
     </div>
   </section>"""
     link = f' · <a href="#datenschutz" data-i18n="privH">{PRIVACY_TITLE["de"]}</a>'
@@ -365,13 +367,14 @@ def imprint_html(data):
     body = "\n".join(f"        <p>{b}</p>" for b in blocks)
     section = f"""
 
-  <section class="block" id="impressum">
+  <section class="block legal" id="impressum">
     <div class="wrap">
       <h2 data-i18n="impH">{IMPRINT_TEXTS["de"]["impH"]}</h2>
       <p class="sub" data-i18n="impSub">{IMPRINT_TEXTS["de"]["impSub"]}</p>
       <div class="imprint">
 {body}
       </div>
+      <p class="back"><a href="#top" data-i18n="legalBack">{LEGAL_BACK["de"]}</a></p>
     </div>
   </section>"""
     return section, f' · <a href="#impressum" data-i18n="impH">{IMPRINT_TEXTS["de"]["impH"]}</a>', IMPRINT_TEXTS["en"]
@@ -395,7 +398,7 @@ def build_start_page(cards, target=DIST / "index.html", imprint=None, privacy=No
     stack, cards_en = card_stack_html(cards)
     incidents = real_incidents(cards)
     section, link, imprint_en = imprint_html(imprint) if imprint else ("", "", {})
-    cards_en = {**cards_en, **imprint_en}
+    cards_en = {**cards_en, **imprint_en, "legalBack": LEGAL_BACK["en"]} if imprint else cards_en
     if privacy:
         privacy_section, privacy_link, privacy_en = privacy_html(privacy, imprint)
         section, link = section + privacy_section, link + privacy_link
