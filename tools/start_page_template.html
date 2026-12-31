@@ -194,6 +194,13 @@ footer { margin-top: clamp(56px, 8vw, 96px); border-top: 1px solid var(--line); 
 footer .wrap { padding-block: 24px 36px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; color: var(--mute); font-size: 14px; }
 footer .wahr { max-width: 62ch; }
 
+/* Impressum und Datenschutz (nur in site/, siehe imprint.example.json und privacy.example.json in tools/) */
+#impressum, #datenschutz { scroll-margin-top: 40px; }
+.imprint { margin-top: 24px; display: grid; gap: 16px; }
+.imprint p { margin: 0; overflow-wrap: anywhere; }
+.privacy { max-width: 70ch; gap: 10px; }
+.privacy h3 { margin: 16px 0 0; font-size: 18px; letter-spacing: -.01em; }
+
 @media (max-width: 900px) {
   .hero { grid-template-columns: minmax(0, 1fr); }
   .stack { width: min(72%, 300px); }
@@ -317,12 +324,12 @@ footer .wahr { max-width: 62ch; }
         </div>
       </div>
     </div>
-  </section>
+  </section>{{IMPRINT}}
 </main>
 
 <footer>
   <div class="wrap">
-    <span><span data-i18n="foot1">Cyberstories · Security Awareness für alle Mitarbeitenden</span> · <a href="https://github.com/s0mberlain/cyberstories" data-i18n="repo">Quellcode auf GitHub</a></span>
+    <span><span data-i18n="foot1">Cyberstories · Security Awareness für alle Mitarbeitenden</span> · <a href="https://github.com/s0mberlain/cyberstories" data-i18n="repo">Quellcode auf GitHub</a>{{IMPRINT_LINK}}</span>
     <span class="wahr" data-i18n="foot2">{{INCIDENTS:de}}</span>
   </div>
 </footer>

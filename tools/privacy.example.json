@@ -1,0 +1,8 @@
+{
+  "hoster": "NAME UND ANSCHRIFT DES HOSTERS EINTRAGEN",
+  "server_location_de": "LAND AUF DEUTSCH EINTRAGEN",
+  "server_location_en": "LAND AUF ENGLISCH EINTRAGEN",
+  "ip_logging": "full, shortened ODER none EINTRAGEN",
+  "log_days": "SPEICHERDAUER IN TAGEN EINTRAGEN",
+  "authority": "ZUSTÄNDIGE AUFSICHTSBEHÖRDE EINTRAGEN"
+}

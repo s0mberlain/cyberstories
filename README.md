@@ -45,6 +45,14 @@ Print double-sided, flip on the long edge, at actual size. The backs are already
 
 The `dist/` folder is a ready-made server package: [`index.html`](dist/index.html) is a bilingual start page with instructions, a link to the web app and the print PDFs for download. Copy the contents of the folder into any directory on a web server (Apache, nginx, IIS, a SharePoint library). Everything is static: no database, no server-side code, no internet connection. Keep the files together in the same folder; details are in [`dist/README.txt`](dist/README.txt).
 
+### Host it publicly with a legal notice and privacy policy
+
+The package in `dist/` contains no legal notice (Impressum). If your public site needs one, copy `tools/imprint.example.json` to `tools/imprint.json`, fill it in and run `python3 tools/build.py --no-pdf`. This creates `site/`, the same package with your legal notice on the start page and a link to it in the web app. Upload the contents of `site/`.
+
+To add a privacy policy as well, copy `tools/privacy.example.json` to `tools/privacy.json` and fill it in before building. `ip_logging` is `full`, `shortened` or `none`; `log_days` is how long the server keeps its logs. The texts are in `tools/privacy_de.html` and `tools/privacy_en.html`. They assume a static site on a host within the EU/EEA, without a CDN or analytics, so check that they match your setup.
+
+`tools/imprint.json`, `tools/privacy.json` and `site/` are ignored by Git, so your details stay out of the repository.
+
 ## Project structure
 
 ```

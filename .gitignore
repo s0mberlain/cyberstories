@@ -2,6 +2,11 @@
 tools/.artifact.html
 tools/.print_*.html
 
+# Persönliche Angaben für Impressum und Datenschutz und die daraus gebaute Website
+tools/imprint.json
+tools/privacy.json
+site/
+
 # Python und Node
 __pycache__/
 *.pyc

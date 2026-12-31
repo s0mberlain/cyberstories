@@ -6,7 +6,10 @@ Aufruf aus dem Projektordner:
     python3 tools/build.py --check   nur prüfen, nichts bauen
     python3 tools/build.py --no-pdf  Webapp und Startseite bauen, PDFs nicht anfassen
 
-Ergebnisse landen in dist/.
+Ergebnisse landen in dist/. Gibt es tools/imprint.json (Vorlage: tools/imprint.example.json),
+entsteht zusätzlich site/: dasselbe Paket mit Impressum für die eigene öffentliche Website.
+Mit tools/privacy.json (Vorlage: tools/privacy.example.json) kommt eine Datenschutzerklärung dazu.
+Beide JSON-Dateien und site/ bleiben außerhalb von Git.
 """
 import base64
 import html
@@ -23,6 +26,9 @@ PROJECT = TOOLS.parent
 STORIES = PROJECT / "stories"
 IMAGES = STORIES / "images"
 DIST = PROJECT / "dist"
+SITE = PROJECT / "site"
+IMPRINT = TOOLS / "imprint.json"
+PRIVACY = TOOLS / "privacy.json"
 FONTS = TOOLS / "fonts"
 PLACEHOLDER = "_placeholder.svg"
 
@@ -195,6 +201,34 @@ START_PAGE_CARDS = (46, 41, 21)
 LEVELS_EN = {"leicht": "easy", "mittel": "medium", "schwer": "hard"}
 
 
+# Angaben in tools/imprint.json. Leere freiwillige Felder erscheinen nicht auf der Seite.
+IMPRINT_REQUIRED = ("name", "street", "city", "email")
+IMPRINT_FIELDS = IMPRINT_REQUIRED + ("country", "represented_by", "phone", "register", "vat_id")
+IMPRINT_TEXTS = {
+    "de": {"impH": "Impressum", "impSub": "Angaben gemäß § 5 DDG", "impRep": "Vertreten durch",
+           "impMail": "E-Mail", "impPhone": "Telefon", "impReg": "Registereintrag",
+           "impVat": "Umsatzsteuer-Identifikationsnummer"},
+    "en": {"impH": "Legal notice", "impSub": "Information pursuant to section 5 of the German Digital Services Act (DDG)",
+           "impRep": "Represented by", "impMail": "Email", "impPhone": "Phone", "impReg": "Register entry",
+           "impVat": "VAT identification number"},
+}
+# Angaben in tools/privacy.json. Name, Anschrift und E-Mail kommen aus tools/imprint.json.
+PRIVACY_REQUIRED = ("hoster", "server_location_de", "server_location_en", "ip_logging", "authority")
+PRIVACY_FIELDS = PRIVACY_REQUIRED + ("log_days",)
+PRIVACY_TITLE = {"de": "Datenschutz", "en": "Privacy"}
+
+
+def game_legal_links(privacy):
+    """Links im Webspiel. In der heruntergeladenen Datei (file:) liefen sie ins Leere und werden entfernt."""
+    links = [("impressum", "Impressum / Legal notice")]
+    if privacy:
+        links.append(("datenschutz", "Datenschutz / Privacy"))
+    anchors = " · ".join(f'<a href="index.html#{i}" style="color:var(--mute)">{text}</a>' for i, text in links)
+    return f"""<p id="legal-links" style="margin:0;padding:0 16px 24px;text-align:center;font-size:14px">{anchors}</p>
+<script>if (location.protocol === "file:") document.getElementById("legal-links").remove();</script>
+"""
+
+
 def megabytes(path, lang):
     if not path.exists():
         return "–"
@@ -248,15 +282,130 @@ def card_stack_html(cards):
     return "\n".join(parts), en
 
 
-def build_start_page(cards):
+def read_details(path, fields, required):
+    """Angaben aus einer JSON-Datei in tools/; None, wenn die Datei fehlt."""
+    name = f"tools/{path.name}"
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as e:
+        raise BuildError(f"{name} ist kein gültiges JSON: {e}")
+    if not isinstance(data, dict) or not all(isinstance(v, str) for v in data.values()):
+        raise BuildError(f"{name}: alle Angaben müssen Texte in Anführungszeichen sein.")
+    unknown = sorted(set(data) - set(fields))
+    if unknown:
+        raise BuildError(f"{name}: unbekannte Felder: {', '.join(unknown)}")
+    data = {field: data.get(field, "").strip() for field in fields}
+    missing = [f for f in required if not data[f]]
+    missing += [f for f, value in data.items() if "EINTRAGEN" in value]
+    if missing:
+        raise BuildError(f"{name}: noch nicht ausgefüllt: {', '.join(missing)}")
+    return data
+
+
+def read_privacy():
+    data = read_details(PRIVACY, PRIVACY_FIELDS, PRIVACY_REQUIRED)
+    if data is None:
+        return None
+    if data["ip_logging"] not in ("full", "shortened", "none"):
+        raise BuildError('tools/privacy.json: ip_logging muss "full", "shortened" oder "none" sein.')
+    if data["ip_logging"] != "none" and not re.fullmatch(r"[1-9]\d*", data["log_days"]):
+        raise BuildError("tools/privacy.json: log_days muss die Speicherdauer in ganzen Tagen sein, z. B. \"7\".")
+    return data
+
+
+def privacy_body(privacy, imprint, lang):
+    """Text der Datenschutzerklärung in einer Sprache."""
+    template = (TOOLS / f"privacy_{lang}.html").read_text(encoding="utf-8")
+    # Nur den zur Protokollierung passenden Absatz behalten: <!--log:full-->…<!--/log-->
+    template = re.sub(r"<!--log:(\w+)-->(.*?)<!--/log-->\n?",
+                      lambda m: m[2] + "\n" if m[1] == privacy["ip_logging"] else "", template, flags=re.S)
+    controller = "<br>".join(html.escape(imprint[f]) for f in ("name", "street", "city", "country") if imprint[f])
+    values = {"CONTROLLER": controller, "EMAIL": html.escape(imprint["email"]),
+              "HOSTER": html.escape(privacy["hoster"]), "LOG_DAYS": privacy["log_days"],
+              "LOCATION": html.escape(privacy[f"server_location_{lang}"]),
+              "AUTHORITY": html.escape(privacy["authority"])}
+    return re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: values[m[1]], template).strip()
+
+
+def privacy_html(privacy, imprint):
+    """Abschnitt, Link für die Fußzeile und englische Texte für die Datenschutzerklärung."""
+    section = f"""
+
+  <section class="block" id="datenschutz">
+    <div class="wrap">
+      <h2 data-i18n="privH">{PRIVACY_TITLE["de"]}</h2>
+      <div class="imprint privacy" data-i18n-html="privBody">
+{privacy_body(privacy, imprint, "de")}
+      </div>
+    </div>
+  </section>"""
+    link = f' · <a href="#datenschutz" data-i18n="privH">{PRIVACY_TITLE["de"]}</a>'
+    return section, link, {"privH": PRIVACY_TITLE["en"], "privBody": privacy_body(privacy, imprint, "en")}
+
+
+def imprint_html(data):
+    """Abschnitt, Link für die Fußzeile und englische Texte für das Impressum."""
+    e = {field: html.escape(value) for field, value in data.items()}
+    label = lambda key: f'<span data-i18n="{key}">{IMPRINT_TEXTS["de"][key]}</span>'
+    address = "<br>".join(e[f] for f in ("name", "street", "city", "country") if e[f])
+    contact = [f'{label("impMail")}: <a href="mailto:{e["email"]}">{e["email"]}</a>']
+    if e["phone"]:
+        number = re.sub(r"[^\d+]", "", data["phone"].replace("(0)", ""))
+        contact.append(f'{label("impPhone")}: <a href="tel:{number}">{e["phone"]}</a>')
+    blocks = [address]
+    if e["represented_by"]:
+        blocks.append(f'{label("impRep")}: {e["represented_by"]}')
+    blocks.append("<br>".join(contact))
+    if e["register"]:
+        blocks.append(f'{label("impReg")}: {e["register"]}')
+    if e["vat_id"]:
+        blocks.append(f'{label("impVat")}: {e["vat_id"]}')
+    body = "\n".join(f"        <p>{b}</p>" for b in blocks)
+    section = f"""
+
+  <section class="block" id="impressum">
+    <div class="wrap">
+      <h2 data-i18n="impH">{IMPRINT_TEXTS["de"]["impH"]}</h2>
+      <p class="sub" data-i18n="impSub">{IMPRINT_TEXTS["de"]["impSub"]}</p>
+      <div class="imprint">
+{body}
+      </div>
+    </div>
+  </section>"""
+    return section, f' · <a href="#impressum" data-i18n="impH">{IMPRINT_TEXTS["de"]["impH"]}</a>', IMPRINT_TEXTS["en"]
+
+
+def build_site(cards, imprint, privacy):
+    """dist/ nach site/ übernehmen und Startseite und Webspiel um Impressum und Datenschutzerklärung ergänzen."""
+    SITE.mkdir(exist_ok=True)
+    for name in ("Cyberstories_Cards_DE.pdf", "Cyberstories_Cards_EN.pdf"):
+        if (DIST / name).exists():
+            shutil.copy2(DIST / name, SITE / name)
+    game = (DIST / "Cyberstories_Game.html").read_text(encoding="utf-8")
+    before, end, after = game.rpartition("</body>")
+    (SITE / "Cyberstories_Game.html").write_text(before + game_legal_links(privacy) + end + after, encoding="utf-8")
+    build_start_page(cards, SITE / "index.html", imprint, privacy)
+    return SITE
+
+
+def build_start_page(cards, target=DIST / "index.html", imprint=None, privacy=None):
     page = (TOOLS / "start_page_template.html").read_text(encoding="utf-8")
     stack, cards_en = card_stack_html(cards)
     incidents = real_incidents(cards)
+    section, link, imprint_en = imprint_html(imprint) if imprint else ("", "", {})
+    cards_en = {**cards_en, **imprint_en}
+    if privacy:
+        privacy_section, privacy_link, privacy_en = privacy_html(privacy, imprint)
+        section, link = section + privacy_section, link + privacy_link
+        cards_en.update(privacy_en)
     sizes = {"MB_DE": DIST / "Cyberstories_Cards_DE.pdf", "MB_EN": DIST / "Cyberstories_Cards_EN.pdf",
              "MB_GAME": DIST / "Cyberstories_Game.html"}
     replacements = {"{{STACK}}": stack, "{{COUNT}}": str(len(cards)),
                     "{{CARDS_EN}}": json.dumps(cards_en, ensure_ascii=False).replace("</", "<\\/"),
-                    "{{INCIDENTS:de}}": incidents["de"], "{{INCIDENTS:en}}": incidents["en"]}
+                    "{{INCIDENTS:de}}": incidents["de"], "{{INCIDENTS:en}}": incidents["en"],
+                    "{{IMPRINT}}": section, "{{IMPRINT_LINK}}": link}
     for placeholder, path in sizes.items():
         for lang in ("de", "en"):
             replacements[f"{{{{{placeholder}:{lang}}}}}"] = megabytes(path, lang)
@@ -266,7 +415,6 @@ def build_start_page(cards):
     left = re.findall(r"\{\{[A-Z_:a-z]+\}\}", page)
     if left:
         raise BuildError(f"Platzhalter in start_page_template.html nicht ersetzt: {', '.join(sorted(set(left)))}")
-    target = DIST / "index.html"
     target.write_text(page, encoding="utf-8")
     return target
 
@@ -419,8 +567,15 @@ def main():
     # Zuletzt, damit die Dateigrößen der frisch gebauten Dateien stimmen.
     try:
         print("Startseite:", build_start_page(cards).relative_to(PROJECT))
+        imprint = read_details(IMPRINT, IMPRINT_FIELDS, IMPRINT_REQUIRED)
+        privacy = read_privacy()
+        if privacy and not imprint:
+            raise BuildError("tools/privacy.json braucht auch tools/imprint.json (Name, Anschrift, E-Mail).")
+        if imprint:
+            print("Website mit Impressum" + (" und Datenschutzerklärung:" if privacy else ":"),
+                  build_site(cards, imprint, privacy).relative_to(PROJECT))
     except BuildError as e:
-        print("FEHLER Startseite:", e)
+        print("FEHLER:", e)
         sys.exit(1)
 
 
